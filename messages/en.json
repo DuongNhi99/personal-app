@@ -1,0 +1,847 @@
+{
+  "common": {
+    "skipToContent": "Skip to content",
+    "close": "Close",
+    "openMenu": "Open menu",
+    "featured": "Featured",
+    "minutesRead": "{count, plural, one {# min read} other {# min read}}",
+    "publishedOn": "Published",
+    "updatedOn": "updated",
+    "writtenBy": "Written by",
+    "breadcrumb": "Breadcrumb",
+    "resultsCount": "{count, plural, =0 {No results} one {# result} other {# results}}",
+    "noResults": "Nothing matches these filters",
+    "noResultsHint": "Try a different search term or clear the filters.",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "theme": {
+      "toggle": "Change theme",
+      "label": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "System"
+    },
+    "language": {
+      "switch": "Change language",
+      "label": "Language"
+    },
+    "social": {
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "facebook": "Facebook",
+      "x": "X (Twitter)",
+      "email": "Email"
+    },
+    "filters": {
+      "toggle": "Filters",
+      "clear": "Clear filters",
+      "category": "Category",
+      "allCategories": "All categories",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "sort": "Sort by",
+      "sortDefault": "Newest first",
+      "tag": "Tag",
+      "allTags": "All tags",
+      "sortOptions": {
+        "newest": "Newest first",
+        "oldest": "Oldest first",
+        "featured": "Featured first"
+      }
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page}",
+      "adjacent": "More articles",
+      "older": "Older",
+      "newer": "Newer"
+    }
+  },
+  "navigation": {
+    "home": "Home",
+    "apps": "Apps",
+    "blog": "Blog",
+    "news": "News",
+    "about": "About",
+    "contact": "Contact",
+    "label": "Main navigation",
+    "drawerDescription": "Pages, language and theme",
+    "homeAria": "{site} – home",
+    "tabsLabel": "Quick navigation"
+  },
+  "search": {
+    "open": "Search",
+    "trigger": "Search…",
+    "title": "Search the site",
+    "description": "Search apps, articles and news",
+    "placeholder": "Type to search apps, articles and news…",
+    "searching": "Searching…",
+    "error": "Search isn't available right now. Please try again.",
+    "empty": "Nothing found for “{query}”.",
+    "hint": "Type at least two characters.",
+    "groups": {
+      "application": "Apps",
+      "article": "Articles",
+      "news": "News"
+    }
+  },
+  "footer": {
+    "navigation": "Explore",
+    "contact": "Get in touch",
+    "sendMessage": "Send a message",
+    "copyright": "© {year} {name}. All rights reserved.",
+    "builtWith": "Built with Next.js and Supabase."
+  },
+  "home": {
+    "hero": {
+      "greeting": "Hi, I'm",
+      "exploreApps": "Explore apps",
+      "readArticles": "Read articles",
+      "aboutMe": "About me",
+      "stats": {
+        "apps": "{count, plural, one {app} other {apps}}",
+        "articles": "{count, plural, one {article} other {articles}}",
+        "news": "{count, plural, one {news post} other {news posts}}"
+      },
+      "statsLabel": {
+        "apps": "Published apps",
+        "articles": "Published articles",
+        "news": "Published news"
+      }
+    },
+    "featuredApps": {
+      "title": "Featured apps",
+      "description": "Tools and projects I've built and keep using.",
+      "viewAll": "All apps",
+      "empty": "No apps have been published yet."
+    },
+    "latestArticles": {
+      "title": "Latest articles",
+      "description": "Notes on programming, the web and the tools I use.",
+      "viewAll": "All articles",
+      "empty": "No articles have been published yet."
+    },
+    "latestNews": {
+      "title": "Tech news",
+      "description": "Short updates and summaries, always linked to the source.",
+      "viewAll": "All news"
+    },
+    "topics": {
+      "title": "Featured topics",
+      "description": "Jump straight to what interests you.",
+      "items": {
+        "programming": {
+          "title": "Programming",
+          "description": "Languages, patterns and good practice"
+        },
+        "frontend": {
+          "title": "Frontend",
+          "description": "React, Next.js, CSS and accessibility"
+        },
+        "ai": {
+          "title": "AI & machine learning",
+          "description": "Practical uses of AI tools"
+        },
+        "projects": {
+          "title": "Projects",
+          "description": "Everything I've built"
+        },
+        "productivity": {
+          "title": "Productivity",
+          "description": "Apps that save time"
+        },
+        "tutorials": {
+          "title": "Tutorials",
+          "description": "Step-by-step guides"
+        }
+      }
+    },
+    "about": {
+      "title": "About me",
+      "cta": "More about me",
+      "skills": "Skills",
+      "interests": "Interests"
+    }
+  },
+  "apps": {
+    "eyebrow": "Projects",
+    "title": "Apps",
+    "description": "Web apps, tools and experiments I've built. Open them directly or read how they work.",
+    "featuredTitle": "Featured",
+    "allTitle": "All apps",
+    "searchPlaceholder": "Search apps…",
+    "empty": "No apps have been published yet.",
+    "uncategorized": "Uncategorized",
+    "techStack": "Tech stack",
+    "lastUpdated": "Updated",
+    "open": "Open app",
+    "details": "Details",
+    "githubAria": "{name} source code on GitHub",
+    "devStatus": {
+      "production": "Live",
+      "development": "In development",
+      "experimental": "Experimental",
+      "archived": "Archived"
+    },
+    "launch": "Open app",
+    "noDemo": "No public demo",
+    "sourceCode": "Source code",
+    "coverAlt": "Screenshot of {name}",
+    "features": "Key features",
+    "about": "About this app",
+    "projectInfo": "Project info",
+    "statusLabel": "Status",
+    "categoryLabel": "Category",
+    "published": "Published",
+    "demoUrl": "Address",
+    "internalApp": "Part of this site",
+    "repository": "Repository",
+    "related": "Related apps"
+  },
+  "blog": {
+    "eyebrow": "Writing",
+    "title": "Blog",
+    "description": "Articles on programming, web development, AI and productivity.",
+    "featured": "Featured",
+    "results": "Search results",
+    "latest": "Latest articles",
+    "searchPlaceholder": "Search articles…",
+    "empty": "No articles have been published yet.",
+    "sidebar": "Browse the blog",
+    "popular": "Popular",
+    "categories": "Categories",
+    "tags": "Tags",
+    "readingProgress": "Reading progress",
+    "toc": "On this page",
+    "related": "Related articles"
+  },
+  "news": {
+    "eyebrow": "Updates",
+    "title": "Tech news",
+    "description": "Original posts, curated links and short analysis. External stories are summarized and always link to the source.",
+    "featured": "Featured",
+    "latest": "Latest",
+    "searchPlaceholder": "Search news…",
+    "kindLabel": "Type",
+    "allKinds": "All types",
+    "kind": {
+      "original": "Original",
+      "curated": "Curated",
+      "analysis": "Analysis"
+    },
+    "kindDescription": {
+      "original": "Written here from scratch.",
+      "curated": "A short summary of an external story, with a link to read it in full.",
+      "analysis": "My commentary on an external story or announcement."
+    },
+    "empty": "No news has been published yet.",
+    "policy": {
+      "title": "About sources",
+      "attribution": "External articles are never copied. Each curated item has a short summary in my own words and a link to the original publisher."
+    },
+    "sourceShort": "via {source}",
+    "sourceNotice": {
+      "curated": "This is a short summary of an external article. Read the full story at the source.",
+      "analysis": "This is commentary on an external article. Read the original for the full context."
+    },
+    "sourceAttribution": "Source: {source}",
+    "readOriginal": "Read the original",
+    "opensInNewTab": "(opens in a new tab)",
+    "related": "More news"
+  },
+  "share": {
+    "label": "Share",
+    "copy": "Copy link",
+    "copied": "Link copied to clipboard",
+    "copiedShort": "Copied",
+    "copyFailed": "Couldn't copy the link",
+    "native": "Share…",
+    "on": "Share on {network}",
+    "networks": {
+      "x": "X",
+      "facebook": "Facebook",
+      "linkedin": "LinkedIn"
+    }
+  },
+  "about": {
+    "title": "About",
+    "description": "Who I am, what I work on and how to reach me.",
+    "eyebrow": "About",
+    "introduction": "Introduction",
+    "background": "Background",
+    "career": "Experience",
+    "projects": "Projects",
+    "allProjects": "See all projects",
+    "skills": "Skills",
+    "interests": "Interests",
+    "contactTitle": "Let's talk",
+    "contactText": "Have a question, an idea or a project in mind? Send me a message.",
+    "contactCta": "Contact me"
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Get in touch",
+    "description": "Questions, feedback or collaboration ideas are all welcome.",
+    "notConnected": "The contact form isn't connected yet. Please use email or social links for now.",
+    "emailTitle": "Email",
+    "socialTitle": "Elsewhere",
+    "socialText": "You can also find me on these sites.",
+    "privacy": "Your details are only used to reply to your message.",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "successTitle": "Message sent",
+      "successText": "Thanks for writing. I'll get back to you as soon as I can.",
+      "sendAnother": "Send another message",
+      "errors": {
+        "invalid": "Please check the highlighted fields.",
+        "rateLimited": "Too many messages in a short time. Please try again in a few minutes.",
+        "unavailable": "The contact form isn't available right now. Please use email instead.",
+        "failed": "Your message couldn't be sent. Please try again."
+      }
+    }
+  },
+  "validation": {
+    "required": "This field is required.",
+    "email": "Enter a valid email address.",
+    "url": "Enter a full URL starting with https://.",
+    "slug": "Use lowercase letters, numbers and single hyphens only.",
+    "tooShort": "Enter at least {count} characters.",
+    "tooLong": "Use at most {count} characters.",
+    "invalid": "This value isn't valid.",
+    "slugTaken": "Another item already uses this slug in this language.",
+    "needsPublishedTranslation": "Publish at least one language before publishing the item.",
+    "handle": "Enter a handle like @name (letters, numbers and _)."
+  },
+  "errors": {
+    "notFound": {
+      "title": "Page not found",
+      "description": "The page you're looking for doesn't exist or has moved.",
+      "home": "Back to home"
+    },
+    "generic": {
+      "title": "Something went wrong",
+      "description": "An unexpected error occurred. Please try again.",
+      "reference": "Reference: {digest}",
+      "retry": "Try again",
+      "home": "Back to home"
+    },
+    "untranslated": {
+      "title": "Not available in {language} yet",
+      "description": {
+        "application": "This app's page hasn't been written in this language yet.",
+        "article": "This article hasn't been translated into this language yet.",
+        "news": "This news item hasn't been translated into this language yet."
+      },
+      "readIn": "Read in {language}",
+      "backTo": "Back to {section}"
+    }
+  },
+  "offline": {
+    "title": "You're offline",
+    "description": "This page isn't saved on this device. Check your connection and try again. Pages you've opened before may still be available.",
+    "retry": "Try again",
+    "cachedTitle": "Available offline"
+  },
+  "pwa": {
+    "shortName": "MyHub",
+    "update": {
+      "title": "Update available",
+      "description": "A new version of the site is ready.",
+      "now": "Reload",
+      "later": "Later",
+      "appliedElsewhere": "The site was updated in another tab. Reload when you're ready."
+    },
+    "offline": {
+      "message": "You're offline. Some pages may not load.",
+      "backOnline": "You're back online."
+    },
+    "install": {
+      "installed": "App installed",
+      "title": "Install MyHub",
+      "description": "Add it to your home screen for quick access.",
+      "howTo": "How to install",
+      "install": "Install",
+      "notNow": "Not now",
+      "dismiss": "Dismiss",
+      "ios": {
+        "title": "Install on iPhone or iPad",
+        "description": "Safari can add this site to your home screen.",
+        "step1": "Tap the Share button in Safari's toolbar.",
+        "step2": "Scroll down and choose “Add to Home Screen”.",
+        "step3": "Tap “Add” in the top-right corner.",
+        "done": "Got it"
+      }
+    }
+  },
+  "admin": {
+    "title": "Admin",
+    "badge": "Admin",
+    "openMenu": "Open admin menu",
+    "viewSite": "View site",
+    "signOut": "Sign out",
+    "nav": {
+      "label": "Admin navigation",
+      "dashboard": "Dashboard",
+      "apps": "Apps",
+      "articles": "Articles",
+      "news": "News",
+      "categories": "Categories",
+      "media": "Media",
+      "messages": "Messages",
+      "settings": "Settings"
+    },
+    "login": {
+      "title": "Sign in",
+      "description": "Admin access to manage the site's content.",
+      "notConfigured": {
+        "title": "Supabase isn't connected yet",
+        "step1": "Create a Supabase project and run the SQL files in supabase/migrations.",
+        "step2": "Copy .env.example to .env.local and fill in the project URL and anon key.",
+        "step3": "Create a user in Supabase Auth, then set their role to admin in the profiles table.",
+        "step4": "Restart the dev server and sign in here."
+      },
+      "backToSite": "Back to the site",
+      "forbidden": "This account doesn't have admin access.",
+      "invalidCredentials": "Incorrect email or password.",
+      "failed": "Sign-in failed. Please try again.",
+      "email": "Email",
+      "password": "Password",
+      "signingIn": "Signing in…",
+      "submit": "Sign in"
+    },
+    "status": {
+      "published": "Published",
+      "draft": "Draft",
+      "archived": "Archived",
+      "scheduled": "Scheduled"
+    },
+    "translation": {
+      "published": "Published",
+      "draft": "Draft",
+      "missing": "Missing"
+    },
+    "types": {
+      "application": "App",
+      "article": "Article",
+      "news": "News"
+    },
+    "errors": {
+      "unauthorized": "Your session has expired. Please sign in again.",
+      "invalid": "Some fields need attention.",
+      "server": "Something went wrong on the server. Please try again.",
+      "needsPublishedTranslation": "Publish at least one language first.",
+      "inUse": "This item is still in use.",
+      "notConfigured": "Supabase isn't configured."
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "description": "An overview of your content.",
+      "statsTitle": "Content",
+      "stats": {
+        "applications": "Apps",
+        "articles": "Articles",
+        "publishedArticles": "Published articles",
+        "draftArticles": "Draft articles",
+        "news": "News",
+        "newMessages": "New messages"
+      },
+      "missingTranslations": "{count, plural, =0 {Every published item is available in both languages.} one {# published item is only available in one language.} other {# published items are only available in one language.}}",
+      "recent": "Recently updated",
+      "noActivity": "Nothing has been created yet.",
+      "untitled": "Untitled",
+      "quickActions": "Quick actions",
+      "actions": {
+        "newArticle": "New article",
+        "newNews": "New news item",
+        "newApp": "New app",
+        "uploadMedia": "Upload media",
+        "editSettings": "Site settings"
+      }
+    },
+    "list": {
+      "edit": "Edit",
+      "more": "More actions",
+      "previewIn": "Preview ({language})",
+      "publish": "Publish",
+      "published": "Published",
+      "unpublish": "Unpublish",
+      "unpublished": "Moved to drafts",
+      "archive": "Archive",
+      "archived": "Archived",
+      "feature": "Feature",
+      "unfeature": "Remove from featured",
+      "saved": "Saved",
+      "delete": "Delete",
+      "deleteTitle": "Delete this item?",
+      "deleteDescription": "“{title}” and all its translations will be deleted permanently.",
+      "untitled": "Untitled",
+      "deleted": "Deleted",
+      "search": "Search by title",
+      "statusFilter": "Status",
+      "allStatuses": "All statuses",
+      "languageFilter": "Languages",
+      "allLanguages": "All languages",
+      "missingVi": "Vietnamese not published",
+      "missingEn": "English not published",
+      "singleLanguage": "Only one language published",
+      "count": "{count} of {total}",
+      "empty": "Nothing here yet. Create the first one.",
+      "noMatches": "Nothing matches these filters.",
+      "featured": "Featured",
+      "views": "{count, plural, one {# view} other {# views}}",
+      "columns": {
+        "title": "Title",
+        "languages": "Languages",
+        "status": "Status",
+        "category": "Category",
+        "updated": "Updated",
+        "actions": "Actions"
+      }
+    },
+    "sections": {
+      "apps": {
+        "title": "Apps",
+        "description": "Projects shown in the apps directory.",
+        "new": "New app",
+        "edit": "Edit app"
+      },
+      "articles": {
+        "title": "Articles",
+        "description": "Blog posts in Vietnamese and English.",
+        "new": "New article",
+        "edit": "Edit article"
+      },
+      "news": {
+        "title": "News",
+        "description": "Original posts, curated links and analysis.",
+        "new": "New news item",
+        "edit": "Edit news item"
+      }
+    },
+    "editor": {
+      "backToList": "Back to list",
+      "settings": "Item settings",
+      "contentMode": "Editor mode",
+      "write": "Write",
+      "preview": "Preview",
+      "markdownHint": "Markdown supported",
+      "nothingToPreview": "Nothing to preview yet.",
+      "previewHint": "See exactly how each language will look, drafts included.",
+      "publishing": "Publishing",
+      "scheduledFor": "Scheduled: goes live {date}.",
+      "publishLanguage": "Publish the {language} version",
+      "publishLanguageHint": "Only published languages are visible on the site. Drafts stay private.",
+      "missingFields": "Needed before publishing: {fields}.",
+      "missing": {
+        "title": "title",
+        "slug": "slug",
+        "excerpt": "summary",
+        "content": "content"
+      },
+      "hasErrors": "has errors",
+      "fixErrors": "Please fix the highlighted fields.",
+      "unsaved": "Unsaved changes",
+      "allSaved": "All changes saved",
+      "unsavedWarning": "You have unsaved changes. Leave this page anyway?",
+      "saveDraft": "Save draft",
+      "update": "Update",
+      "saving": "Saving…",
+      "publish": "Publish",
+      "saved": "Saved",
+      "published": "Published",
+      "delete": "Delete",
+      "deleteTitle": "Delete this item?",
+      "deleteDescription": "The item and both language versions will be deleted permanently. This can't be undone.",
+      "deleted": "Deleted",
+      "details": {
+        "application": "App details",
+        "article": "Article details",
+        "news": "News details"
+      },
+      "kindHint": {
+        "original": "Written by you. No source needed.",
+        "curated": "Summarize in your own words and link to the original. Never paste the full article.",
+        "analysis": "Your commentary on an external story. Name and link the source."
+      },
+      "seo": {
+        "title": "Search & sharing",
+        "metaTitle": "SEO title",
+        "metaTitleHint": "Leave empty to use the title.",
+        "metaDescription": "SEO description",
+        "metaDescriptionHint": "Leave empty to use the summary.",
+        "cover": "Cover for this language",
+        "coverHint": "Optional. Overrides the shared cover, e.g. for an image with text."
+      },
+      "fields": {
+        "title": "Title",
+        "slug": "Slug",
+        "slugHint": "URL: {path}",
+        "regenerateSlug": "From title",
+        "excerpt": {
+          "application": "Short description",
+          "article": "Summary",
+          "news": "Summary"
+        },
+        "excerptHint": "Shown in lists, search results and link previews.",
+        "content": {
+          "application": "Full description",
+          "article": "Content",
+          "news": "Content"
+        },
+        "features": "Key features",
+        "featuresHint": "One feature per line.",
+        "status": "Status",
+        "publishedAt": "Publish date",
+        "publishedAtHint": "Leave empty to use the moment you publish. A future date schedules it.",
+        "featured": "Featured",
+        "category": "Category",
+        "noCategory": "No category",
+        "cover": "Cover image",
+        "coverHint": "Used in both languages unless a language sets its own.",
+        "iconUrl": "Icon",
+        "iconUrlHint": "Square image, at least 128×128.",
+        "demoUrl": "App URL",
+        "demoUrlHint": "A full URL, or a path such as /tools for an app on this site.",
+        "githubUrl": "GitHub repository",
+        "isInternal": "Part of this site",
+        "isInternalHint": "Opens in the same tab instead of a new one.",
+        "technologies": "Technologies",
+        "listHint": "Separate with commas.",
+        "devStatus": "Development status",
+        "sortOrder": "Sort order",
+        "sortOrderHint": "Lower numbers come first.",
+        "tags": "Tags",
+        "kind": "Type",
+        "sourceName": "Source name",
+        "sourceUrl": "Source URL"
+      }
+    },
+    "preview": {
+      "title": "Preview",
+      "backToEditor": "Back to editor",
+      "language": "Preview language",
+      "live": "Live on the site",
+      "notLive": "Not visible to visitors",
+      "languagePublished": "this language is published",
+      "languageDraft": "this language is a draft",
+      "languageMissing": "no version in this language",
+      "edit": "Edit",
+      "openLive": "Open live page",
+      "noTranslation": "There's no version in this language yet.",
+      "untitled": "Untitled"
+    },
+    "categories": {
+      "title": "Categories",
+      "description": "Group apps, articles and news. Names are shown in each language.",
+      "new": "New category",
+      "edit": "Edit category",
+      "editNamed": "Edit {name}",
+      "deleteNamed": "Delete {name}",
+      "formDescription": "Items in a deleted category become uncategorized.",
+      "empty": "No categories of this type yet.",
+      "order": "order {order}",
+      "type": "Used for",
+      "nameVi": "Name (Vietnamese)",
+      "nameEn": "Name (English)",
+      "slug": "Slug",
+      "slugHint": "Used in filter URLs, e.g. ?category=frontend.",
+      "descriptionVi": "Description (Vietnamese)",
+      "descriptionEn": "Description (English)",
+      "sortOrder": "Sort order",
+      "save": "Save",
+      "saved": "Category saved",
+      "deleted": "Category deleted",
+      "deleteTitle": "Delete this category?",
+      "deleteDescription": "“{name}” will be deleted. Items in it become uncategorized."
+    },
+    "media": {
+      "uploaded": "Image uploaded",
+      "tooLarge": "The file is larger than 10 MB.",
+      "notImage": "Only image files can be uploaded.",
+      "uploadFailed": "Upload failed. Please try again.",
+      "loadFailed": "Couldn't load the media library.",
+      "remove": "Remove image",
+      "uploading": "Uploading…",
+      "upload": "Upload",
+      "library": "Library",
+      "pickTitle": "Choose an image",
+      "pickDescription": "Pick a previously uploaded image.",
+      "loading": "Loading…",
+      "empty": "No images uploaded yet."
+    },
+    "mediaLibrary": {
+      "title": "Media",
+      "description": "Images stored in Supabase Storage. Large photos are resized before upload.",
+      "folder": "Folder",
+      "allFolders": "All folders",
+      "folders": {
+        "general": "General",
+        "apps": "Apps",
+        "articles": "Articles",
+        "news": "News",
+        "branding": "Branding"
+      },
+      "usage": "Usage",
+      "allFiles": "All files",
+      "used": "In use",
+      "unused": "Unused",
+      "uploadTo": "Upload to folder",
+      "upload": "Upload images",
+      "uploadingCount": "Uploading {count}…",
+      "uploadedCount": "{count, plural, one {# image uploaded} other {# images uploaded}}",
+      "count": "{count} of {total} files",
+      "empty": "No images uploaded yet.",
+      "noMatches": "No files match these filters.",
+      "copyUrl": "Copy URL",
+      "copied": "URL copied",
+      "copyFailed": "Couldn't copy the URL",
+      "deleteNamed": "Delete {name}",
+      "deleteTitle": "Delete this image?",
+      "deleteDescription": "The file will be removed from storage permanently.",
+      "deleteInUse": "This image is still used on the site. Deleting it will leave a broken image there.",
+      "deleted": "Image deleted"
+    },
+    "messages": {
+      "title": "Messages",
+      "description": "Messages sent through the contact form.",
+      "filters": {
+        "inbox": "Inbox",
+        "new": "Unread",
+        "archived": "Archived"
+      },
+      "status": {
+        "new": "New"
+      },
+      "empty": "No messages here.",
+      "from": "From",
+      "received": "Received",
+      "language": "Language",
+      "reply": "Reply by email",
+      "markUnread": "Mark as unread",
+      "markedUnread": "Marked as unread",
+      "archive": "Archive",
+      "archived": "Message archived",
+      "restore": "Move to inbox",
+      "restored": "Moved to inbox",
+      "delete": "Delete",
+      "deleteTitle": "Delete this message?",
+      "deleteDescription": "The message from {name} will be deleted permanently.",
+      "deleted": "Message deleted"
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "Site name, profile, social links, home page, SEO and footer.",
+      "save": "Save changes",
+      "saved": "Settings saved",
+      "fixErrors": "Please fix the highlighted fields.",
+      "unsavedWarning": "You have unsaved settings. Leave this page anyway?",
+      "unsavedSection": "Unsaved changes",
+      "sections": {
+        "general": {
+          "title": "General",
+          "description": "The site's name and branding."
+        },
+        "profile": {
+          "title": "Profile",
+          "description": "Shown on the home and about pages."
+        },
+        "social": {
+          "title": "Social links",
+          "description": "Leave a field empty to hide that link."
+        },
+        "home": {
+          "title": "Home page",
+          "description": "The hero text and how many items each section shows."
+        },
+        "seo": {
+          "title": "SEO",
+          "description": "Defaults for search engines and link previews."
+        },
+        "footer": {
+          "title": "Footer",
+          "description": "Text and contact details at the bottom of every page."
+        }
+      },
+      "fields": {
+        "general": {
+          "siteName": "Site name",
+          "logoUrl": "Logo",
+          "faviconUrl": "Favicon"
+        },
+        "profile": {
+          "fullName": "Full name",
+          "avatarUrl": "Photo",
+          "title": "Job title",
+          "shortBio": "Short introduction",
+          "bio": "Introduction",
+          "background": "Background",
+          "location": "Location",
+          "skills": "Skills",
+          "interests": "Interests",
+          "career": "Experience"
+        },
+        "social": {
+          "github": "GitHub",
+          "linkedin": "LinkedIn",
+          "facebook": "Facebook",
+          "x": "X (Twitter)",
+          "email": "Public email"
+        },
+        "home": {
+          "heroHeadline": "Headline",
+          "heroDescription": "Introduction",
+          "featuredAppsLimit": "Featured apps shown",
+          "latestArticlesLimit": "Latest articles shown"
+        },
+        "seo": {
+          "title": "Default title",
+          "description": "Default description",
+          "ogImageUrl": "Share image",
+          "twitterHandle": "X handle"
+        },
+        "footer": {
+          "tagline": "Tagline",
+          "contactEmail": "Contact email"
+        }
+      },
+      "hints": {
+        "general": {
+          "logoUrl": "Optional. Without a logo the site name is shown.",
+          "faviconUrl": "Optional. The bundled icon is used if empty."
+        },
+        "profile": {
+          "shortBio": "One or two sentences for the home page.",
+          "skills": "One per line (or separated by commas).",
+          "interests": "One per line, in each language."
+        },
+        "seo": {
+          "title": "Also used as the browser tab title on the home page.",
+          "ogImageUrl": "1200×630 works best. Used when a page has no cover.",
+          "twitterHandle": "For example @yourname."
+        },
+        "footer": {
+          "contactEmail": "Shown in the footer and on the contact page."
+        }
+      },
+      "career": {
+        "empty": "No entries yet.",
+        "entry": "Entry {number}",
+        "moveUp": "Move up",
+        "moveDown": "Move down",
+        "remove": "Remove entry",
+        "period": "Period",
+        "organization": "Organization",
+        "role": "Role ({language})",
+        "description": "Description ({language})",
+        "add": "Add entry"
+      }
+    }
+  }
+}

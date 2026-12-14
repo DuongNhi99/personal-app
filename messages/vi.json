@@ -1,0 +1,847 @@
+{
+  "common": {
+    "skipToContent": "Bỏ qua đến nội dung chính",
+    "close": "Đóng",
+    "openMenu": "Mở menu",
+    "featured": "Nổi bật",
+    "minutesRead": "{count} phút đọc",
+    "publishedOn": "Đăng ngày",
+    "updatedOn": "cập nhật",
+    "writtenBy": "Tác giả",
+    "breadcrumb": "Đường dẫn",
+    "resultsCount": "{count, plural, =0 {Không có kết quả} other {# kết quả}}",
+    "noResults": "Không có nội dung phù hợp với bộ lọc",
+    "noResultsHint": "Hãy thử từ khóa khác hoặc xóa bộ lọc.",
+    "cancel": "Hủy",
+    "delete": "Xóa",
+    "theme": {
+      "toggle": "Đổi giao diện",
+      "label": "Giao diện",
+      "light": "Sáng",
+      "dark": "Tối",
+      "system": "Theo hệ thống"
+    },
+    "language": {
+      "switch": "Đổi ngôn ngữ",
+      "label": "Ngôn ngữ"
+    },
+    "social": {
+      "github": "GitHub",
+      "linkedin": "LinkedIn",
+      "facebook": "Facebook",
+      "x": "X (Twitter)",
+      "email": "Email"
+    },
+    "filters": {
+      "toggle": "Bộ lọc",
+      "clear": "Xóa bộ lọc",
+      "category": "Danh mục",
+      "allCategories": "Tất cả danh mục",
+      "status": "Trạng thái",
+      "allStatuses": "Tất cả trạng thái",
+      "sort": "Sắp xếp",
+      "sortDefault": "Mới nhất",
+      "tag": "Thẻ",
+      "allTags": "Tất cả thẻ",
+      "sortOptions": {
+        "newest": "Mới nhất",
+        "oldest": "Cũ nhất",
+        "featured": "Nổi bật trước"
+      }
+    },
+    "pagination": {
+      "label": "Phân trang",
+      "previous": "Trước",
+      "next": "Sau",
+      "page": "Trang {page}",
+      "adjacent": "Bài viết khác",
+      "older": "Bài cũ hơn",
+      "newer": "Bài mới hơn"
+    }
+  },
+  "navigation": {
+    "home": "Trang chủ",
+    "apps": "Ứng dụng",
+    "blog": "Blog",
+    "news": "Tin tức",
+    "about": "Giới thiệu",
+    "contact": "Liên hệ",
+    "label": "Điều hướng chính",
+    "drawerDescription": "Trang, ngôn ngữ và giao diện",
+    "homeAria": "{site} – trang chủ",
+    "tabsLabel": "Điều hướng nhanh"
+  },
+  "search": {
+    "open": "Tìm kiếm",
+    "trigger": "Tìm kiếm…",
+    "title": "Tìm kiếm trên trang",
+    "description": "Tìm ứng dụng, bài viết và tin tức",
+    "placeholder": "Nhập để tìm ứng dụng, bài viết, tin tức…",
+    "searching": "Đang tìm…",
+    "error": "Tạm thời không tìm kiếm được. Vui lòng thử lại.",
+    "empty": "Không tìm thấy kết quả cho “{query}”.",
+    "hint": "Nhập ít nhất hai ký tự.",
+    "groups": {
+      "application": "Ứng dụng",
+      "article": "Bài viết",
+      "news": "Tin tức"
+    }
+  },
+  "footer": {
+    "navigation": "Khám phá",
+    "contact": "Liên hệ",
+    "sendMessage": "Gửi tin nhắn",
+    "copyright": "© {year} {name}. Bảo lưu mọi quyền.",
+    "builtWith": "Xây dựng với Next.js và Supabase."
+  },
+  "home": {
+    "hero": {
+      "greeting": "Xin chào, mình là",
+      "exploreApps": "Khám phá ứng dụng",
+      "readArticles": "Đọc bài viết",
+      "aboutMe": "Về mình",
+      "stats": {
+        "apps": "{count, plural, other {ứng dụng}}",
+        "articles": "{count, plural, other {bài viết}}",
+        "news": "{count, plural, other {tin tức}}"
+      },
+      "statsLabel": {
+        "apps": "Ứng dụng đã đăng",
+        "articles": "Bài viết đã đăng",
+        "news": "Tin tức đã đăng"
+      }
+    },
+    "featuredApps": {
+      "title": "Ứng dụng nổi bật",
+      "description": "Những công cụ và dự án mình đã xây dựng và vẫn đang dùng.",
+      "viewAll": "Tất cả ứng dụng",
+      "empty": "Chưa có ứng dụng nào được đăng."
+    },
+    "latestArticles": {
+      "title": "Bài viết mới",
+      "description": "Ghi chép về lập trình, web và các công cụ mình sử dụng.",
+      "viewAll": "Tất cả bài viết",
+      "empty": "Chưa có bài viết nào được đăng."
+    },
+    "latestNews": {
+      "title": "Tin công nghệ",
+      "description": "Cập nhật và tóm tắt ngắn, luôn dẫn nguồn gốc.",
+      "viewAll": "Tất cả tin tức"
+    },
+    "topics": {
+      "title": "Chủ đề nổi bật",
+      "description": "Đi thẳng đến nội dung bạn quan tâm.",
+      "items": {
+        "programming": {
+          "title": "Lập trình",
+          "description": "Ngôn ngữ, mẫu thiết kế và kinh nghiệm"
+        },
+        "frontend": {
+          "title": "Frontend",
+          "description": "React, Next.js, CSS và khả năng truy cập"
+        },
+        "ai": {
+          "title": "AI & học máy",
+          "description": "Ứng dụng AI vào công việc thực tế"
+        },
+        "projects": {
+          "title": "Dự án",
+          "description": "Mọi thứ mình đã xây dựng"
+        },
+        "productivity": {
+          "title": "Năng suất",
+          "description": "Ứng dụng giúp tiết kiệm thời gian"
+        },
+        "tutorials": {
+          "title": "Hướng dẫn",
+          "description": "Hướng dẫn từng bước"
+        }
+      }
+    },
+    "about": {
+      "title": "Về mình",
+      "cta": "Tìm hiểu thêm",
+      "skills": "Kỹ năng",
+      "interests": "Sở thích"
+    }
+  },
+  "apps": {
+    "eyebrow": "Dự án",
+    "title": "Ứng dụng",
+    "description": "Ứng dụng web, công cụ và thử nghiệm mình đã xây dựng. Mở trực tiếp hoặc đọc cách chúng hoạt động.",
+    "featuredTitle": "Nổi bật",
+    "allTitle": "Tất cả ứng dụng",
+    "searchPlaceholder": "Tìm ứng dụng…",
+    "empty": "Chưa có ứng dụng nào được đăng.",
+    "uncategorized": "Chưa phân loại",
+    "techStack": "Công nghệ",
+    "lastUpdated": "Cập nhật",
+    "open": "Mở ứng dụng",
+    "details": "Chi tiết",
+    "githubAria": "Mã nguồn {name} trên GitHub",
+    "devStatus": {
+      "production": "Đang hoạt động",
+      "development": "Đang phát triển",
+      "experimental": "Thử nghiệm",
+      "archived": "Đã lưu trữ"
+    },
+    "launch": "Mở ứng dụng",
+    "noDemo": "Chưa có bản demo công khai",
+    "sourceCode": "Mã nguồn",
+    "coverAlt": "Ảnh chụp màn hình {name}",
+    "features": "Tính năng chính",
+    "about": "Giới thiệu ứng dụng",
+    "projectInfo": "Thông tin dự án",
+    "statusLabel": "Trạng thái",
+    "categoryLabel": "Danh mục",
+    "published": "Ngày đăng",
+    "demoUrl": "Địa chỉ",
+    "internalApp": "Thuộc trang này",
+    "repository": "Kho mã",
+    "related": "Ứng dụng liên quan"
+  },
+  "blog": {
+    "eyebrow": "Bài viết",
+    "title": "Blog",
+    "description": "Bài viết về lập trình, phát triển web, AI và năng suất.",
+    "featured": "Nổi bật",
+    "results": "Kết quả tìm kiếm",
+    "latest": "Bài viết mới nhất",
+    "searchPlaceholder": "Tìm bài viết…",
+    "empty": "Chưa có bài viết nào được đăng.",
+    "sidebar": "Duyệt blog",
+    "popular": "Đọc nhiều",
+    "categories": "Danh mục",
+    "tags": "Thẻ",
+    "readingProgress": "Tiến độ đọc",
+    "toc": "Mục lục",
+    "related": "Bài viết liên quan"
+  },
+  "news": {
+    "eyebrow": "Cập nhật",
+    "title": "Tin công nghệ",
+    "description": "Bài viết gốc, tin tuyển chọn và phân tích ngắn. Tin từ nguồn ngoài chỉ được tóm tắt và luôn dẫn link gốc.",
+    "featured": "Nổi bật",
+    "latest": "Mới nhất",
+    "searchPlaceholder": "Tìm tin tức…",
+    "kindLabel": "Loại",
+    "allKinds": "Tất cả loại",
+    "kind": {
+      "original": "Bài gốc",
+      "curated": "Tuyển chọn",
+      "analysis": "Phân tích"
+    },
+    "kindDescription": {
+      "original": "Do mình tự viết.",
+      "curated": "Tóm tắt ngắn một bài viết bên ngoài, kèm link để đọc đầy đủ.",
+      "analysis": "Nhận định của mình về một tin tức hoặc thông báo bên ngoài."
+    },
+    "empty": "Chưa có tin tức nào được đăng.",
+    "policy": {
+      "title": "Về nguồn tin",
+      "attribution": "Bài viết từ trang khác không bao giờ được sao chép nguyên văn. Mỗi tin tuyển chọn chỉ có phần tóm tắt bằng lời của mình và link đến nơi đăng gốc."
+    },
+    "sourceShort": "theo {source}",
+    "sourceNotice": {
+      "curated": "Đây là bản tóm tắt ngắn của một bài viết bên ngoài. Hãy đọc toàn bộ tại nguồn gốc.",
+      "analysis": "Đây là nhận định về một bài viết bên ngoài. Hãy đọc bài gốc để có đầy đủ bối cảnh."
+    },
+    "sourceAttribution": "Nguồn: {source}",
+    "readOriginal": "Đọc bài gốc",
+    "opensInNewTab": "(mở trong thẻ mới)",
+    "related": "Tin khác"
+  },
+  "share": {
+    "label": "Chia sẻ",
+    "copy": "Sao chép link",
+    "copied": "Đã sao chép link",
+    "copiedShort": "Đã sao chép",
+    "copyFailed": "Không sao chép được link",
+    "native": "Chia sẻ…",
+    "on": "Chia sẻ lên {network}",
+    "networks": {
+      "x": "X",
+      "facebook": "Facebook",
+      "linkedin": "LinkedIn"
+    }
+  },
+  "about": {
+    "title": "Giới thiệu",
+    "description": "Mình là ai, đang làm gì và cách liên hệ.",
+    "eyebrow": "Giới thiệu",
+    "introduction": "Giới thiệu",
+    "background": "Học vấn & nền tảng",
+    "career": "Kinh nghiệm",
+    "projects": "Dự án",
+    "allProjects": "Xem tất cả dự án",
+    "skills": "Kỹ năng",
+    "interests": "Sở thích",
+    "contactTitle": "Cùng trò chuyện",
+    "contactText": "Bạn có câu hỏi, ý tưởng hay dự án muốn trao đổi? Hãy gửi tin nhắn cho mình.",
+    "contactCta": "Liên hệ"
+  },
+  "contact": {
+    "eyebrow": "Liên hệ",
+    "title": "Liên hệ với mình",
+    "description": "Mọi câu hỏi, góp ý hay ý tưởng hợp tác đều được hoan nghênh.",
+    "notConnected": "Biểu mẫu liên hệ chưa được kết nối. Tạm thời bạn hãy dùng email hoặc mạng xã hội.",
+    "emailTitle": "Email",
+    "socialTitle": "Mạng xã hội",
+    "socialText": "Bạn cũng có thể tìm mình ở những nơi này.",
+    "privacy": "Thông tin của bạn chỉ dùng để trả lời tin nhắn.",
+    "form": {
+      "name": "Họ tên",
+      "email": "Email",
+      "subject": "Tiêu đề",
+      "message": "Nội dung",
+      "submit": "Gửi tin nhắn",
+      "sending": "Đang gửi…",
+      "successTitle": "Đã gửi tin nhắn",
+      "successText": "Cảm ơn bạn đã liên hệ. Mình sẽ phản hồi sớm nhất có thể.",
+      "sendAnother": "Gửi tin nhắn khác",
+      "errors": {
+        "invalid": "Vui lòng kiểm tra các trường được đánh dấu.",
+        "rateLimited": "Bạn đã gửi quá nhiều tin nhắn trong thời gian ngắn. Vui lòng thử lại sau vài phút.",
+        "unavailable": "Biểu mẫu liên hệ tạm thời không dùng được. Vui lòng gửi email.",
+        "failed": "Không gửi được tin nhắn. Vui lòng thử lại."
+      }
+    }
+  },
+  "validation": {
+    "required": "Vui lòng điền trường này.",
+    "email": "Vui lòng nhập email hợp lệ.",
+    "url": "Vui lòng nhập URL đầy đủ, bắt đầu bằng https://.",
+    "slug": "Chỉ dùng chữ thường không dấu, số và dấu gạch ngang.",
+    "tooShort": "Nhập ít nhất {count} ký tự.",
+    "tooLong": "Tối đa {count} ký tự.",
+    "invalid": "Giá trị không hợp lệ.",
+    "slugTaken": "Slug này đã được dùng cho mục khác ở ngôn ngữ này.",
+    "needsPublishedTranslation": "Hãy xuất bản ít nhất một ngôn ngữ trước khi xuất bản mục này.",
+    "handle": "Nhập tên dạng @ten (chữ, số và dấu _)."
+  },
+  "errors": {
+    "notFound": {
+      "title": "Không tìm thấy trang",
+      "description": "Trang bạn tìm không tồn tại hoặc đã được chuyển đi.",
+      "home": "Về trang chủ"
+    },
+    "generic": {
+      "title": "Đã xảy ra lỗi",
+      "description": "Có lỗi không mong muốn. Vui lòng thử lại.",
+      "reference": "Mã tham chiếu: {digest}",
+      "retry": "Thử lại",
+      "home": "Về trang chủ"
+    },
+    "untranslated": {
+      "title": "Chưa có bản {language}",
+      "description": {
+        "application": "Trang giới thiệu ứng dụng này chưa có ở ngôn ngữ này.",
+        "article": "Bài viết này chưa được dịch sang ngôn ngữ này.",
+        "news": "Tin này chưa được dịch sang ngôn ngữ này."
+      },
+      "readIn": "Đọc bằng {language}",
+      "backTo": "Quay lại {section}"
+    }
+  },
+  "offline": {
+    "title": "Bạn đang ngoại tuyến",
+    "description": "Trang này chưa được lưu trên thiết bị. Hãy kiểm tra kết nối và thử lại. Những trang bạn đã mở trước đó có thể vẫn xem được.",
+    "retry": "Thử lại",
+    "cachedTitle": "Xem được khi ngoại tuyến"
+  },
+  "pwa": {
+    "shortName": "MyHub",
+    "update": {
+      "title": "Có phiên bản mới",
+      "description": "Phiên bản mới của trang đã sẵn sàng.",
+      "now": "Tải lại",
+      "later": "Để sau",
+      "appliedElsewhere": "Trang đã được cập nhật ở thẻ khác. Hãy tải lại khi bạn sẵn sàng."
+    },
+    "offline": {
+      "message": "Bạn đang ngoại tuyến. Một số trang có thể không tải được.",
+      "backOnline": "Đã có kết nối trở lại."
+    },
+    "install": {
+      "installed": "Đã cài đặt ứng dụng",
+      "title": "Cài đặt MyHub",
+      "description": "Thêm vào màn hình chính để mở nhanh hơn.",
+      "howTo": "Cách cài đặt",
+      "install": "Cài đặt",
+      "notNow": "Để sau",
+      "dismiss": "Đóng",
+      "ios": {
+        "title": "Cài đặt trên iPhone hoặc iPad",
+        "description": "Safari có thể thêm trang này vào màn hình chính.",
+        "step1": "Chạm vào nút Chia sẻ trên thanh công cụ của Safari.",
+        "step2": "Kéo xuống và chọn “Thêm vào MH chính”.",
+        "step3": "Chạm “Thêm” ở góc trên bên phải.",
+        "done": "Đã hiểu"
+      }
+    }
+  },
+  "admin": {
+    "title": "Quản trị",
+    "badge": "Quản trị",
+    "openMenu": "Mở menu quản trị",
+    "viewSite": "Xem trang",
+    "signOut": "Đăng xuất",
+    "nav": {
+      "label": "Điều hướng quản trị",
+      "dashboard": "Tổng quan",
+      "apps": "Ứng dụng",
+      "articles": "Bài viết",
+      "news": "Tin tức",
+      "categories": "Danh mục",
+      "media": "Thư viện ảnh",
+      "messages": "Tin nhắn",
+      "settings": "Cài đặt"
+    },
+    "login": {
+      "title": "Đăng nhập",
+      "description": "Quyền quản trị để quản lý nội dung trang.",
+      "notConfigured": {
+        "title": "Chưa kết nối Supabase",
+        "step1": "Tạo dự án Supabase và chạy các file SQL trong supabase/migrations.",
+        "step2": "Sao chép .env.example thành .env.local rồi điền URL dự án và anon key.",
+        "step3": "Tạo người dùng trong Supabase Auth, sau đó đặt role = admin trong bảng profiles.",
+        "step4": "Khởi động lại dev server và đăng nhập tại đây."
+      },
+      "backToSite": "Quay lại trang",
+      "forbidden": "Tài khoản này không có quyền quản trị.",
+      "invalidCredentials": "Email hoặc mật khẩu không đúng.",
+      "failed": "Đăng nhập thất bại. Vui lòng thử lại.",
+      "email": "Email",
+      "password": "Mật khẩu",
+      "signingIn": "Đang đăng nhập…",
+      "submit": "Đăng nhập"
+    },
+    "status": {
+      "published": "Đã xuất bản",
+      "draft": "Bản nháp",
+      "archived": "Đã lưu trữ",
+      "scheduled": "Đã lên lịch"
+    },
+    "translation": {
+      "published": "Đã xuất bản",
+      "draft": "Bản nháp",
+      "missing": "Chưa có"
+    },
+    "types": {
+      "application": "Ứng dụng",
+      "article": "Bài viết",
+      "news": "Tin tức"
+    },
+    "errors": {
+      "unauthorized": "Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.",
+      "invalid": "Một số trường cần được sửa.",
+      "server": "Máy chủ gặp lỗi. Vui lòng thử lại.",
+      "needsPublishedTranslation": "Hãy xuất bản ít nhất một ngôn ngữ trước.",
+      "inUse": "Mục này vẫn đang được sử dụng.",
+      "notConfigured": "Chưa cấu hình Supabase."
+    },
+    "dashboard": {
+      "title": "Tổng quan",
+      "description": "Tình hình nội dung của trang.",
+      "statsTitle": "Nội dung",
+      "stats": {
+        "applications": "Ứng dụng",
+        "articles": "Bài viết",
+        "publishedArticles": "Bài đã xuất bản",
+        "draftArticles": "Bài nháp",
+        "news": "Tin tức",
+        "newMessages": "Tin nhắn mới"
+      },
+      "missingTranslations": "{count, plural, =0 {Mọi mục đã xuất bản đều có đủ hai ngôn ngữ.} other {# mục đã xuất bản mới chỉ có một ngôn ngữ.}}",
+      "recent": "Cập nhật gần đây",
+      "noActivity": "Chưa có nội dung nào.",
+      "untitled": "Chưa có tiêu đề",
+      "quickActions": "Thao tác nhanh",
+      "actions": {
+        "newArticle": "Viết bài mới",
+        "newNews": "Thêm tin mới",
+        "newApp": "Thêm ứng dụng",
+        "uploadMedia": "Tải ảnh lên",
+        "editSettings": "Cài đặt trang"
+      }
+    },
+    "list": {
+      "edit": "Sửa",
+      "more": "Thao tác khác",
+      "previewIn": "Xem trước ({language})",
+      "publish": "Xuất bản",
+      "published": "Đã xuất bản",
+      "unpublish": "Ngừng xuất bản",
+      "unpublished": "Đã chuyển về bản nháp",
+      "archive": "Lưu trữ",
+      "archived": "Đã lưu trữ",
+      "feature": "Đánh dấu nổi bật",
+      "unfeature": "Bỏ nổi bật",
+      "saved": "Đã lưu",
+      "delete": "Xóa",
+      "deleteTitle": "Xóa mục này?",
+      "deleteDescription": "“{title}” cùng mọi bản dịch sẽ bị xóa vĩnh viễn.",
+      "untitled": "Chưa có tiêu đề",
+      "deleted": "Đã xóa",
+      "search": "Tìm theo tiêu đề",
+      "statusFilter": "Trạng thái",
+      "allStatuses": "Tất cả trạng thái",
+      "languageFilter": "Ngôn ngữ",
+      "allLanguages": "Tất cả ngôn ngữ",
+      "missingVi": "Chưa xuất bản tiếng Việt",
+      "missingEn": "Chưa xuất bản tiếng Anh",
+      "singleLanguage": "Mới xuất bản một ngôn ngữ",
+      "count": "{count} / {total}",
+      "empty": "Chưa có mục nào. Hãy tạo mục đầu tiên.",
+      "noMatches": "Không có mục nào phù hợp với bộ lọc.",
+      "featured": "Nổi bật",
+      "views": "{count} lượt xem",
+      "columns": {
+        "title": "Tiêu đề",
+        "languages": "Ngôn ngữ",
+        "status": "Trạng thái",
+        "category": "Danh mục",
+        "updated": "Cập nhật",
+        "actions": "Thao tác"
+      }
+    },
+    "sections": {
+      "apps": {
+        "title": "Ứng dụng",
+        "description": "Các dự án hiển thị trong danh mục ứng dụng.",
+        "new": "Thêm ứng dụng",
+        "edit": "Sửa ứng dụng"
+      },
+      "articles": {
+        "title": "Bài viết",
+        "description": "Bài blog bằng tiếng Việt và tiếng Anh.",
+        "new": "Viết bài mới",
+        "edit": "Sửa bài viết"
+      },
+      "news": {
+        "title": "Tin tức",
+        "description": "Bài gốc, tin tuyển chọn và phân tích.",
+        "new": "Thêm tin mới",
+        "edit": "Sửa tin"
+      }
+    },
+    "editor": {
+      "backToList": "Về danh sách",
+      "settings": "Thiết lập của mục",
+      "contentMode": "Chế độ soạn thảo",
+      "write": "Soạn",
+      "preview": "Xem trước",
+      "markdownHint": "Hỗ trợ Markdown",
+      "nothingToPreview": "Chưa có gì để xem trước.",
+      "previewHint": "Xem chính xác từng ngôn ngữ sẽ hiển thị ra sao, kể cả bản nháp.",
+      "publishing": "Xuất bản",
+      "scheduledFor": "Đã lên lịch: hiển thị lúc {date}.",
+      "publishLanguage": "Xuất bản bản {language}",
+      "publishLanguageHint": "Chỉ ngôn ngữ đã xuất bản mới hiển thị trên trang. Bản nháp luôn được giữ kín.",
+      "missingFields": "Cần có trước khi xuất bản: {fields}.",
+      "missing": {
+        "title": "tiêu đề",
+        "slug": "slug",
+        "excerpt": "tóm tắt",
+        "content": "nội dung"
+      },
+      "hasErrors": "có lỗi",
+      "fixErrors": "Vui lòng sửa các trường được đánh dấu.",
+      "unsaved": "Có thay đổi chưa lưu",
+      "allSaved": "Đã lưu mọi thay đổi",
+      "unsavedWarning": "Bạn có thay đổi chưa lưu. Vẫn rời khỏi trang?",
+      "saveDraft": "Lưu nháp",
+      "update": "Cập nhật",
+      "saving": "Đang lưu…",
+      "publish": "Xuất bản",
+      "saved": "Đã lưu",
+      "published": "Đã xuất bản",
+      "delete": "Xóa",
+      "deleteTitle": "Xóa mục này?",
+      "deleteDescription": "Mục này cùng cả hai bản ngôn ngữ sẽ bị xóa vĩnh viễn. Không thể hoàn tác.",
+      "deleted": "Đã xóa",
+      "details": {
+        "application": "Thông tin ứng dụng",
+        "article": "Thông tin bài viết",
+        "news": "Thông tin tin tức"
+      },
+      "kindHint": {
+        "original": "Do bạn tự viết, không cần nguồn.",
+        "curated": "Tóm tắt bằng lời của bạn và dẫn link bài gốc. Không dán toàn bộ bài viết.",
+        "analysis": "Nhận định của bạn về một tin bên ngoài. Ghi rõ tên và link nguồn."
+      },
+      "seo": {
+        "title": "Tìm kiếm & chia sẻ",
+        "metaTitle": "Tiêu đề SEO",
+        "metaTitleHint": "Để trống để dùng tiêu đề bài.",
+        "metaDescription": "Mô tả SEO",
+        "metaDescriptionHint": "Để trống để dùng phần tóm tắt.",
+        "cover": "Ảnh bìa riêng cho ngôn ngữ này",
+        "coverHint": "Không bắt buộc. Thay cho ảnh bìa chung, ví dụ khi ảnh có chữ."
+      },
+      "fields": {
+        "title": "Tiêu đề",
+        "slug": "Slug",
+        "slugHint": "URL: {path}",
+        "regenerateSlug": "Từ tiêu đề",
+        "excerpt": {
+          "application": "Mô tả ngắn",
+          "article": "Tóm tắt",
+          "news": "Tóm tắt"
+        },
+        "excerptHint": "Hiển thị trong danh sách, kết quả tìm kiếm và khi chia sẻ link.",
+        "content": {
+          "application": "Mô tả chi tiết",
+          "article": "Nội dung",
+          "news": "Nội dung"
+        },
+        "features": "Tính năng chính",
+        "featuresHint": "Mỗi dòng một tính năng.",
+        "status": "Trạng thái",
+        "publishedAt": "Ngày xuất bản",
+        "publishedAtHint": "Để trống để lấy thời điểm xuất bản. Chọn ngày trong tương lai để lên lịch.",
+        "featured": "Nổi bật",
+        "category": "Danh mục",
+        "noCategory": "Không có danh mục",
+        "cover": "Ảnh bìa",
+        "coverHint": "Dùng cho cả hai ngôn ngữ, trừ khi ngôn ngữ đó có ảnh riêng.",
+        "iconUrl": "Biểu tượng",
+        "iconUrlHint": "Ảnh vuông, tối thiểu 128×128.",
+        "demoUrl": "URL ứng dụng",
+        "demoUrlHint": "URL đầy đủ, hoặc đường dẫn như /tools nếu ứng dụng nằm trên trang này.",
+        "githubUrl": "Kho GitHub",
+        "isInternal": "Thuộc trang này",
+        "isInternalHint": "Mở trong cùng thẻ thay vì thẻ mới.",
+        "technologies": "Công nghệ",
+        "listHint": "Phân tách bằng dấu phẩy.",
+        "devStatus": "Trạng thái phát triển",
+        "sortOrder": "Thứ tự",
+        "sortOrderHint": "Số nhỏ hơn hiển thị trước.",
+        "tags": "Thẻ",
+        "kind": "Loại",
+        "sourceName": "Tên nguồn",
+        "sourceUrl": "URL nguồn"
+      }
+    },
+    "preview": {
+      "title": "Xem trước",
+      "backToEditor": "Về trình soạn thảo",
+      "language": "Ngôn ngữ xem trước",
+      "live": "Đang hiển thị trên trang",
+      "notLive": "Khách truy cập chưa thấy",
+      "languagePublished": "ngôn ngữ này đã xuất bản",
+      "languageDraft": "ngôn ngữ này là bản nháp",
+      "languageMissing": "chưa có bản ngôn ngữ này",
+      "edit": "Sửa",
+      "openLive": "Mở trang thật",
+      "noTranslation": "Chưa có bản ở ngôn ngữ này.",
+      "untitled": "Chưa có tiêu đề"
+    },
+    "categories": {
+      "title": "Danh mục",
+      "description": "Nhóm ứng dụng, bài viết và tin tức. Tên hiển thị theo từng ngôn ngữ.",
+      "new": "Thêm danh mục",
+      "edit": "Sửa danh mục",
+      "editNamed": "Sửa {name}",
+      "deleteNamed": "Xóa {name}",
+      "formDescription": "Các mục thuộc danh mục bị xóa sẽ trở thành chưa phân loại.",
+      "empty": "Chưa có danh mục nào cho loại này.",
+      "order": "thứ tự {order}",
+      "type": "Dùng cho",
+      "nameVi": "Tên (tiếng Việt)",
+      "nameEn": "Tên (tiếng Anh)",
+      "slug": "Slug",
+      "slugHint": "Dùng trong URL bộ lọc, ví dụ ?category=frontend.",
+      "descriptionVi": "Mô tả (tiếng Việt)",
+      "descriptionEn": "Mô tả (tiếng Anh)",
+      "sortOrder": "Thứ tự",
+      "save": "Lưu",
+      "saved": "Đã lưu danh mục",
+      "deleted": "Đã xóa danh mục",
+      "deleteTitle": "Xóa danh mục này?",
+      "deleteDescription": "“{name}” sẽ bị xóa. Các mục trong đó trở thành chưa phân loại."
+    },
+    "media": {
+      "uploaded": "Đã tải ảnh lên",
+      "tooLarge": "Tệp lớn hơn 10 MB.",
+      "notImage": "Chỉ có thể tải lên tệp ảnh.",
+      "uploadFailed": "Tải lên thất bại. Vui lòng thử lại.",
+      "loadFailed": "Không tải được thư viện ảnh.",
+      "remove": "Gỡ ảnh",
+      "uploading": "Đang tải lên…",
+      "upload": "Tải lên",
+      "library": "Thư viện",
+      "pickTitle": "Chọn ảnh",
+      "pickDescription": "Chọn một ảnh đã tải lên trước đó.",
+      "loading": "Đang tải…",
+      "empty": "Chưa có ảnh nào."
+    },
+    "mediaLibrary": {
+      "title": "Thư viện ảnh",
+      "description": "Ảnh lưu trong Supabase Storage. Ảnh lớn được thu nhỏ trước khi tải lên.",
+      "folder": "Thư mục",
+      "allFolders": "Tất cả thư mục",
+      "folders": {
+        "general": "Chung",
+        "apps": "Ứng dụng",
+        "articles": "Bài viết",
+        "news": "Tin tức",
+        "branding": "Thương hiệu"
+      },
+      "usage": "Sử dụng",
+      "allFiles": "Tất cả tệp",
+      "used": "Đang dùng",
+      "unused": "Chưa dùng",
+      "uploadTo": "Tải vào thư mục",
+      "upload": "Tải ảnh lên",
+      "uploadingCount": "Đang tải {count} ảnh…",
+      "uploadedCount": "Đã tải lên {count} ảnh",
+      "count": "{count} / {total} tệp",
+      "empty": "Chưa có ảnh nào.",
+      "noMatches": "Không có tệp nào phù hợp với bộ lọc.",
+      "copyUrl": "Sao chép URL",
+      "copied": "Đã sao chép URL",
+      "copyFailed": "Không sao chép được URL",
+      "deleteNamed": "Xóa {name}",
+      "deleteTitle": "Xóa ảnh này?",
+      "deleteDescription": "Tệp sẽ bị xóa vĩnh viễn khỏi bộ nhớ.",
+      "deleteInUse": "Ảnh này vẫn đang được dùng trên trang. Xóa đi sẽ để lại ảnh lỗi ở đó.",
+      "deleted": "Đã xóa ảnh"
+    },
+    "messages": {
+      "title": "Tin nhắn",
+      "description": "Tin nhắn gửi qua biểu mẫu liên hệ.",
+      "filters": {
+        "inbox": "Hộp thư",
+        "new": "Chưa đọc",
+        "archived": "Đã lưu trữ"
+      },
+      "status": {
+        "new": "Mới"
+      },
+      "empty": "Không có tin nhắn nào.",
+      "from": "Người gửi",
+      "received": "Nhận lúc",
+      "language": "Ngôn ngữ",
+      "reply": "Trả lời qua email",
+      "markUnread": "Đánh dấu chưa đọc",
+      "markedUnread": "Đã đánh dấu chưa đọc",
+      "archive": "Lưu trữ",
+      "archived": "Đã lưu trữ tin nhắn",
+      "restore": "Đưa về hộp thư",
+      "restored": "Đã đưa về hộp thư",
+      "delete": "Xóa",
+      "deleteTitle": "Xóa tin nhắn này?",
+      "deleteDescription": "Tin nhắn của {name} sẽ bị xóa vĩnh viễn.",
+      "deleted": "Đã xóa tin nhắn"
+    },
+    "settings": {
+      "title": "Cài đặt",
+      "description": "Tên trang, hồ sơ, mạng xã hội, trang chủ, SEO và chân trang.",
+      "save": "Lưu thay đổi",
+      "saved": "Đã lưu cài đặt",
+      "fixErrors": "Vui lòng sửa các trường được đánh dấu.",
+      "unsavedWarning": "Bạn có cài đặt chưa lưu. Vẫn rời khỏi trang?",
+      "unsavedSection": "Có thay đổi chưa lưu",
+      "sections": {
+        "general": {
+          "title": "Chung",
+          "description": "Tên trang và nhận diện thương hiệu."
+        },
+        "profile": {
+          "title": "Hồ sơ",
+          "description": "Hiển thị ở trang chủ và trang giới thiệu."
+        },
+        "social": {
+          "title": "Mạng xã hội",
+          "description": "Để trống trường nào thì ẩn liên kết đó."
+        },
+        "home": {
+          "title": "Trang chủ",
+          "description": "Nội dung phần đầu trang và số mục mỗi phần hiển thị."
+        },
+        "seo": {
+          "title": "SEO",
+          "description": "Giá trị mặc định cho công cụ tìm kiếm và khi chia sẻ link."
+        },
+        "footer": {
+          "title": "Chân trang",
+          "description": "Nội dung và thông tin liên hệ ở cuối mọi trang."
+        }
+      },
+      "fields": {
+        "general": {
+          "siteName": "Tên trang",
+          "logoUrl": "Logo",
+          "faviconUrl": "Favicon"
+        },
+        "profile": {
+          "fullName": "Họ tên",
+          "avatarUrl": "Ảnh đại diện",
+          "title": "Chức danh",
+          "shortBio": "Giới thiệu ngắn",
+          "bio": "Giới thiệu",
+          "background": "Học vấn & nền tảng",
+          "location": "Nơi ở",
+          "skills": "Kỹ năng",
+          "interests": "Sở thích",
+          "career": "Kinh nghiệm"
+        },
+        "social": {
+          "github": "GitHub",
+          "linkedin": "LinkedIn",
+          "facebook": "Facebook",
+          "x": "X (Twitter)",
+          "email": "Email công khai"
+        },
+        "home": {
+          "heroHeadline": "Tiêu đề chính",
+          "heroDescription": "Đoạn giới thiệu",
+          "featuredAppsLimit": "Số ứng dụng nổi bật hiển thị",
+          "latestArticlesLimit": "Số bài viết mới hiển thị"
+        },
+        "seo": {
+          "title": "Tiêu đề mặc định",
+          "description": "Mô tả mặc định",
+          "ogImageUrl": "Ảnh chia sẻ",
+          "twitterHandle": "Tài khoản X"
+        },
+        "footer": {
+          "tagline": "Khẩu hiệu",
+          "contactEmail": "Email liên hệ"
+        }
+      },
+      "hints": {
+        "general": {
+          "logoUrl": "Không bắt buộc. Nếu không có logo, tên trang sẽ được hiển thị.",
+          "faviconUrl": "Không bắt buộc. Để trống sẽ dùng biểu tượng mặc định."
+        },
+        "profile": {
+          "shortBio": "Một hoặc hai câu cho trang chủ.",
+          "skills": "Mỗi dòng một kỹ năng (hoặc phân tách bằng dấu phẩy).",
+          "interests": "Mỗi dòng một sở thích, cho từng ngôn ngữ."
+        },
+        "seo": {
+          "title": "Cũng là tiêu đề thẻ trình duyệt của trang chủ.",
+          "ogImageUrl": "Tốt nhất là 1200×630. Dùng khi trang không có ảnh bìa.",
+          "twitterHandle": "Ví dụ @tencuaban."
+        },
+        "footer": {
+          "contactEmail": "Hiển thị ở chân trang và trang liên hệ."
+        }
+      },
+      "career": {
+        "empty": "Chưa có mục nào.",
+        "entry": "Mục {number}",
+        "moveUp": "Chuyển lên",
+        "moveDown": "Chuyển xuống",
+        "remove": "Xóa mục",
+        "period": "Thời gian",
+        "organization": "Tổ chức",
+        "role": "Vị trí ({language})",
+        "description": "Mô tả ({language})",
+        "add": "Thêm mục"
+      }
+    }
+  }
+}
