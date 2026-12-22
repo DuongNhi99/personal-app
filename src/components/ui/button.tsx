@@ -17,6 +17,13 @@ const buttonVariants = cva(
         destructive:
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
+        // Public site: white on stage and colour blocks, and a translucent companion.
+        light:
+          "bg-white text-ink shadow-[0_10px_30px_-12px_rgb(0_0_0/0.5)] hover:bg-[color-mix(in_oklab,white,var(--color-brand-blue)_10%)]",
+        glass:
+          "border-white/20 bg-white/[0.06] text-white backdrop-blur-md hover:border-white/40 hover:bg-white/[0.12]",
+        glow:
+          "bg-brand-blue text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_14px_36px_-12px_var(--color-brand-blue)] hover:bg-[color-mix(in_oklab,var(--color-brand-blue),white_10%)] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_18px_44px_-10px_var(--color-brand-blue)]",
       },
       size: {
         default:
@@ -30,6 +37,9 @@ const buttonVariants = cva(
         "icon-sm":
           "size-8 pointer-coarse:size-11 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-11",
+        // Hero and closing calls to action.
+        xl: "h-13 gap-2.5 rounded-full px-7 text-base font-semibold has-data-[icon=inline-end]:pr-6 [&_svg:not([class*='size-'])]:size-[1.1rem] md:h-14 md:px-8",
+        pill: "h-11 gap-2 rounded-full px-5 text-[0.9375rem] font-semibold",
       },
     },
     defaultVariants: {

@@ -92,13 +92,18 @@
     "contact": "Get in touch",
     "sendMessage": "Send a message",
     "copyright": "© {year} {name}. All rights reserved.",
-    "builtWith": "Built with Next.js and Supabase."
+    "builtWith": "Built with Next.js and Supabase.",
+    "closingKicker": "Contact",
+    "closingTitle": "Have an idea? Let's build it.",
+    "closingText": "Open to collaborations, side projects and good conversations about the web.",
+    "cta": "Start a conversation",
+    "backToTop": "Back to top"
   },
   "home": {
     "hero": {
       "greeting": "Hi, I'm",
       "exploreApps": "Explore apps",
-      "readArticles": "Read articles",
+      "readArticles": "Discover the blog",
       "aboutMe": "About me",
       "stats": {
         "apps": "{count, plural, one {app} other {apps}}",
@@ -112,57 +117,33 @@
       }
     },
     "featuredApps": {
-      "title": "Featured apps",
+      "title": "Things I've built",
       "description": "Tools and projects I've built and keep using.",
       "viewAll": "All apps",
-      "empty": "No apps have been published yet."
+      "kicker": "App library",
+      "libraryKicker": "Full library",
+      "library": "{count, plural, one {# app to explore} other {# apps to explore}}"
     },
     "latestArticles": {
-      "title": "Latest articles",
+      "title": "Latest writing",
       "description": "Notes on programming, the web and the tools I use.",
       "viewAll": "All articles",
-      "empty": "No articles have been published yet."
+      "kicker": "Journal"
     },
     "latestNews": {
       "title": "Tech news",
       "description": "Short updates and summaries, always linked to the source.",
-      "viewAll": "All news"
-    },
-    "topics": {
-      "title": "Featured topics",
-      "description": "Jump straight to what interests you.",
-      "items": {
-        "programming": {
-          "title": "Programming",
-          "description": "Languages, patterns and good practice"
-        },
-        "frontend": {
-          "title": "Frontend",
-          "description": "React, Next.js, CSS and accessibility"
-        },
-        "ai": {
-          "title": "AI & machine learning",
-          "description": "Practical uses of AI tools"
-        },
-        "projects": {
-          "title": "Projects",
-          "description": "Everything I've built"
-        },
-        "productivity": {
-          "title": "Productivity",
-          "description": "Apps that save time"
-        },
-        "tutorials": {
-          "title": "Tutorials",
-          "description": "Step-by-step guides"
-        }
-      }
+      "viewAll": "All news",
+      "kicker": "Newsroom"
     },
     "about": {
       "title": "About me",
       "cta": "More about me",
       "skills": "Skills",
-      "interests": "Interests"
+      "kicker": "Profile",
+      "now": "Currently",
+      "based": "Based in",
+      "contact": "Get in touch"
     }
   },
   "apps": {
@@ -198,7 +179,10 @@
     "demoUrl": "Address",
     "internalApp": "Part of this site",
     "repository": "Repository",
-    "related": "Related apps"
+    "related": "Related apps",
+    "spotlight": "Spotlight",
+    "libraryMeta": "{count, plural, one {# app} other {# apps}}",
+    "overview": "Overview"
   },
   "blog": {
     "eyebrow": "Writing",
@@ -215,7 +199,8 @@
     "tags": "Tags",
     "readingProgress": "Reading progress",
     "toc": "On this page",
-    "related": "Related articles"
+    "related": "Related articles",
+    "meta": "{count, plural, one {# article} other {# articles}}"
   },
   "news": {
     "eyebrow": "Updates",
@@ -249,7 +234,8 @@
     "sourceAttribution": "Source: {source}",
     "readOriginal": "Read the original",
     "opensInNewTab": "(opens in a new tab)",
-    "related": "More news"
+    "related": "More news",
+    "meta": "{count, plural, one {# story} other {# stories}}"
   },
   "share": {
     "label": "Share",
@@ -278,7 +264,15 @@
     "interests": "Interests",
     "contactTitle": "Let's talk",
     "contactText": "Have a question, an idea or a project in mind? Send me a message.",
-    "contactCta": "Contact me"
+    "contactCta": "Contact me",
+    "skillsTitle": "Toolkit",
+    "skillsText": "The languages, frameworks and practices I work with every day.",
+    "facts": {
+      "location": "Based in",
+      "apps": "Apps shipped",
+      "articles": "Articles written",
+      "skills": "Core skills"
+    }
   },
   "contact": {
     "eyebrow": "Contact",
@@ -797,8 +791,8 @@
         "home": {
           "heroHeadline": "Headline",
           "heroDescription": "Introduction",
-          "featuredAppsLimit": "Featured apps shown",
-          "latestArticlesLimit": "Latest articles shown"
+          "featuredAppsLimit": "Featured apps shown (up to 4)",
+          "latestArticlesLimit": "Latest articles shown (up to 3)"
         },
         "seo": {
           "title": "Default title",

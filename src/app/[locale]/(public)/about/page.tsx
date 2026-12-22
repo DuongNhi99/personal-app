@@ -1,19 +1,18 @@
 import { MapPin } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
-import { getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations } from "next-intl/server";
+import { ProfileOrbit } from "@/components/about/profile-orbit";
 import { AppCard } from "@/components/apps/app-card";
-import { Tag } from "@/components/common/chip";
+import { StageLights } from "@/components/artwork/stage-lights";
 import { ArrowLink } from "@/components/common/page-header";
 import { SocialLinks } from "@/components/common/social-links";
 import { JsonLd } from "@/components/seo/json-ld";
-import { Button } from "@/components/ui/button";
-import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
-import { getApplications } from "@/lib/data/content";
+import { getApplications, getArticles } from "@/lib/data/content";
 import { getSiteSettings } from "@/lib/data/settings";
 import { pageMetadata } from "@/lib/seo";
-import { initials } from "@/lib/utils/format";
+import { cn } from "@/lib/utils";
+import { TONES } from "@/lib/tone";
 import { absoluteUrl } from "@/lib/utils/url";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/about">): Promise<Metadata> {
@@ -41,15 +40,39 @@ function Paragraphs({ text }: { text: string }) {
   );
 }
 
+/** Numbered rule that opens each section of the profile. */
+function Rule({ index, label }: { index: string; label: string }) {
+  return (
+    <p aria-hidden className="text-kicker flex items-center gap-4 text-muted-foreground">
+      <span className="text-foreground">{index}</span>
+      <span className="h-px flex-1 bg-border" />
+      <span>{label}</span>
+    </p>
+  );
+}
+
 export default async function AboutPage({ params }: PageProps<"/[locale]/about">) {
   const { locale } = (await params) as { locale: Locale };
-  const [t, settings, apps] = await Promise.all([getTranslations("about"), getSiteSettings(), getApplications(locale)]);
+  const [t, format, settings, apps, articles] = await Promise.all([
+    getTranslations("about"),
+    getFormatter(),
+    getSiteSettings(),
+    getApplications(locale),
+    getArticles(locale),
+  ]);
   const { profile } = settings;
-  const projects = apps.filter((app) => app.isFeatured).slice(0, 3);
-  const email = settings.social.email || settings.footer.contactEmail;
+  const projects = apps.filter((app) => app.isFeatured).slice(0, 4);
+  const two = (n: number) => format.number(n, { minimumIntegerDigits: 2 });
+
+  const facts = [
+    profile.location[locale] && { label: t("facts.location"), value: profile.location[locale].split(",")[0], small: true },
+    apps.length > 0 && { label: t("facts.apps"), value: two(apps.length) },
+    articles.length > 0 && { label: t("facts.articles"), value: two(articles.length) },
+    profile.skills.length > 0 && { label: t("facts.skills"), value: two(profile.skills.length) },
+  ].filter((fact): fact is { label: string; value: string; small?: boolean } => Boolean(fact));
 
   return (
-    <div className="container-page pt-8 pb-12 md:pt-12">
+    <>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -68,147 +91,169 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
         }}
       />
 
-      <header className="animate-enter panel-muted relative isolate flex flex-col gap-6 overflow-hidden rounded-2xl p-6 sm:p-8 md:flex-row md:items-center md:gap-8 md:p-10">
-        <div
-          aria-hidden
-          className="absolute -top-24 -right-24 -z-10 size-80 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-brand-violet)_16%,transparent),transparent)]"
-        />
-        {profile.avatarUrl ? (
-          <Image
-            src={profile.avatarUrl}
-            alt={profile.fullName}
-            width={128}
-            height={128}
-            loading="eager"
-            fetchPriority="high"
-            className="size-24 rounded-2xl border-4 border-card object-cover shadow-lift md:size-32"
-          />
-        ) : (
-          <span
-            aria-hidden
-            className="grid size-24 shrink-0 place-items-center rounded-2xl bg-[linear-gradient(135deg,var(--color-brand-blue-soft),var(--color-brand-blue)_45%,var(--color-brand-violet))] text-3xl font-semibold text-white shadow-lift md:size-32 md:text-4xl"
-          >
-            {initials(profile.fullName)}
-          </span>
-        )}
-        <div className="min-w-0">
-          <p className="text-eyebrow">{t("eyebrow")}</p>
-          <h1 className="text-title mt-1 font-semibold">{profile.fullName}</h1>
-          <p className="mt-1 text-lg text-muted-foreground">{profile.title[locale]}</p>
-          {profile.location[locale] && (
-            <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
-              <MapPin className="size-4" aria-hidden />
-              {profile.location[locale]}
+      {/* Night hero: the name, large, beside the skills orbit. */}
+      <header className="stage dark relative isolate overflow-hidden">
+        <StageLights variant="hero" />
+        <div className="container-page grid items-center gap-12 pt-14 pb-16 md:pt-20 md:pb-24 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10 lg:pt-24">
+          <div className="animate-enter min-w-0">
+            <p className="text-kicker flex items-center gap-3 text-brand-cyan">
+              <span>04</span>
+              <span aria-hidden className="h-px w-8 bg-current" />
+              <span>{t("eyebrow")}</span>
             </p>
-          )}
-          <SocialLinks social={settings.social} className="mt-3 -ml-2.5" />
+            <h1 className="text-mega mt-6 text-white md:mt-8">{profile.fullName}</h1>
+            <p className="mt-5 font-display text-2xl font-semibold tracking-tight md:text-3xl">
+              <span className="text-gradient">{profile.title[locale]}</span>
+            </p>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">{profile.shortBio[locale]}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              {profile.location[locale] && (
+                <p className="text-kicker flex items-center gap-2 text-[0.7rem] text-white/80">
+                  <MapPin className="size-4" aria-hidden />
+                  {profile.location[locale]}
+                </p>
+              )}
+              <SocialLinks social={settings.social} className="-ml-2.5 [&_a]:text-white/75 [&_a:hover]:bg-white/10 [&_a:hover]:text-white" />
+            </div>
+          </div>
+          <div className="animate-enter mx-auto w-full max-w-[22rem] text-white [--enter-delay:150ms] sm:max-w-md">
+            <ProfileOrbit name={profile.fullName} avatarUrl={profile.avatarUrl} skills={profile.skills} label={t("skills")} />
+          </div>
         </div>
       </header>
 
-      <div className="mt-12 grid grid-cols-1 gap-12 md:mt-16 lg:grid-cols-[minmax(0,1fr)_20rem] xl:gap-16">
-        <div className="min-w-0 space-y-12">
-          <section aria-labelledby="about-intro">
-            <h2 id="about-intro" className="text-section font-semibold">
-              {t("introduction")}
-            </h2>
-            <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">
-              <Paragraphs text={profile.bio[locale]} />
-            </div>
-          </section>
+      {/* Figures */}
+      {facts.length > 0 && (
+        <section aria-label={t("title")} className="border-b bg-card">
+          <dl className="container-page grid grid-cols-2 md:grid-cols-4">
+            {facts.map((fact, index) => (
+              <div key={fact.label} className={cn("flex flex-col-reverse py-8 md:py-12", index % 2 === 1 && "border-l pl-5 md:pl-8", index > 1 && "border-t md:border-t-0", index > 0 && "md:border-l md:pl-8")}>
+                <dt className="text-kicker mt-2 text-[0.65rem] text-muted-foreground">{fact.label}</dt>
+                <dd className={cn("font-display font-extrabold tracking-tighter tabular-nums", fact.small ? "text-2xl leading-tight md:text-4xl" : "text-5xl leading-none md:text-7xl")}>
+                  {fact.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
 
-          {profile.background[locale] && (
-            <section aria-labelledby="about-background">
-              <h2 id="about-background" className="text-section font-semibold">
-                {t("background")}
-              </h2>
-              <div className="mt-4 space-y-4 leading-relaxed text-muted-foreground">
+      <div className="container-page space-y-24 py-20 md:space-y-32 md:py-28">
+        {/* Introduction */}
+        <section aria-labelledby="about-intro" className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-12">
+            <Rule index="01" label={t("introduction")} />
+          </div>
+          <h2 id="about-intro" className="text-section lg:col-span-4">
+            {t("introduction")}
+          </h2>
+          <div className="space-y-5 text-lg leading-relaxed text-muted-foreground lg:col-span-8 md:text-xl md:leading-relaxed [&>p:first-child]:text-foreground">
+            <Paragraphs text={profile.bio[locale]} />
+            {profile.background[locale] && (
+              <div className="space-y-5 border-t pt-6 text-base md:text-lg">
+                <h3 className="text-kicker text-foreground">{t("background")}</h3>
                 <Paragraphs text={profile.background[locale]} />
               </div>
-            </section>
-          )}
+            )}
+          </div>
+        </section>
 
-          {profile.career.length > 0 && (
-            <section aria-labelledby="about-career">
-              <h2 id="about-career" className="text-section font-semibold">
-                {t("career")}
+        {/* Toolkit */}
+        {profile.skills.length > 0 && (
+          <section aria-labelledby="about-skills" className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-12">
+              <Rule index="02" label={t("skills")} />
+            </div>
+            <div className="lg:col-span-4">
+              <h2 id="about-skills" className="text-section">
+                {t("skillsTitle")}
               </h2>
-              <ol className="mt-6 space-y-8 border-l-2 border-border pl-6">
-                {profile.career.map((entry, index) => (
-                  <li key={index} className="relative">
-                    <span className="absolute top-1.5 -left-[1.95rem] size-3.5 rounded-full border-[3px] border-primary-solid bg-background" aria-hidden />
-                    <p className="text-xs font-medium text-muted-foreground">{entry.period}</p>
-                    <h3 className="mt-1 font-semibold">
-                      {entry.role[locale]}
-                      {entry.organization && <span className="font-normal text-muted-foreground"> · {entry.organization}</span>}
-                    </h3>
-                    {entry.description[locale] && <p className="mt-1 text-sm text-muted-foreground">{entry.description[locale]}</p>}
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
-
-          {projects.length > 0 && (
-            <section aria-labelledby="about-projects">
-              <div className="flex items-end justify-between gap-3">
-                <h2 id="about-projects" className="text-section font-semibold">
-                  {t("projects")}
-                </h2>
-                <ArrowLink href="/apps">{t("allProjects")}</ArrowLink>
-              </div>
-              <ul className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
-                {projects.map((app) => (
-                  <li key={app.id}>
-                    <AppCard app={app} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-        </div>
-
-        <aside className="space-y-6">
-          <section aria-labelledby="about-skills" className="panel p-5">
-            <h2 id="about-skills" className="text-sm font-semibold">
-              {t("skills")}
-            </h2>
-            <ul className="mt-3 flex flex-wrap gap-1.5">
-              {profile.skills.map((skill) => (
-                <li key={skill}>
-                  <Tag className="px-2.5 py-1 text-[0.8125rem] text-foreground">{skill}</Tag>
+              <p className="mt-4 max-w-sm text-muted-foreground">{t("skillsText")}</p>
+            </div>
+            <ul className="flex flex-wrap content-start gap-3 lg:col-span-8">
+              {profile.skills.map((skill, index) => (
+                <li key={skill} className={`tone-${TONES[index % TONES.length]}`}>
+                  <span className="inline-flex min-h-12 items-center gap-3 rounded-full border-2 border-foreground/10 bg-card py-2 pr-5 pl-2 font-display text-lg font-semibold tracking-tight transition-colors hover:border-tone md:text-xl">
+                    <span aria-hidden className="grid size-8 place-items-center rounded-full bg-tone font-mono text-[0.65rem] text-tone-ink">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    {skill}
+                  </span>
                 </li>
               ))}
             </ul>
           </section>
-          {profile.interests[locale].length > 0 && (
-            <section aria-labelledby="about-interests" className="panel p-5">
-              <h2 id="about-interests" className="text-sm font-semibold">
-                {t("interests")}
-              </h2>
-              <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
-                {profile.interests[locale].map((interest) => (
-                  <li key={interest}>{interest}</li>
-                ))}
-              </ul>
-            </section>
-          )}
-          <section aria-labelledby="about-contact" className="panel relative overflow-hidden p-5">
-            <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-[linear-gradient(90deg,var(--color-brand-blue),var(--color-brand-violet),var(--color-brand-cyan))]" />
-            <h2 id="about-contact" className="text-sm font-semibold">
-              {t("contactTitle")}
+        )}
+
+        {/* Career */}
+        {profile.career.length > 0 && (
+          <section aria-labelledby="about-career" className="grid gap-8 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-12">
+              <Rule index="03" label={t("career")} />
+            </div>
+            <h2 id="about-career" className="text-section lg:col-span-4">
+              {t("career")}
             </h2>
-            <p className="mt-2 text-sm text-muted-foreground">{t("contactText")}</p>
-            {email && (
-              <a href={`mailto:${email}`} className="mt-2 block break-all text-sm text-primary hover:underline">
-                {email}
-              </a>
-            )}
-            <Button className="mt-4 w-full" render={<Link href="/contact" />} nativeButton={false}>
-              {t("contactCta")}
-            </Button>
+            <ol className="lg:col-span-8">
+              {profile.career.map((entry, index) => (
+                <li key={index} className="group grid gap-3 border-t-2 border-foreground py-7 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-8 md:py-9">
+                  <p className="text-kicker flex items-center gap-2.5 self-start text-muted-foreground md:pt-2.5">
+                    {index === 0 && <span className="size-2 rounded-full bg-success text-success animate-[pulse-dot_2.4s_ease-in-out_infinite]" aria-hidden />}
+                    {entry.period}
+                  </p>
+                  <div>
+                    <h3 className="font-display text-2xl leading-tight font-bold tracking-tight md:text-[2rem]">{entry.role[locale]}</h3>
+                    {entry.organization && <p className="mt-1 font-medium text-primary">{entry.organization}</p>}
+                    {entry.description[locale] && <p className="mt-3 max-w-xl text-muted-foreground">{entry.description[locale]}</p>}
+                  </div>
+                </li>
+              ))}
+            </ol>
           </section>
-        </aside>
+        )}
+
+        {/* Projects */}
+        {projects.length > 0 && (
+          <section aria-labelledby="about-projects" className="space-y-8 md:space-y-10">
+            <Rule index="04" label={t("projects")} />
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <h2 id="about-projects" className="text-section">
+                {t("projects")}
+              </h2>
+              <ArrowLink href="/apps">{t("allProjects")}</ArrowLink>
+            </div>
+            <ul className="grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-10">
+              {projects.map((app) => (
+                <li key={app.id}>
+                  <AppCard app={app} variant="compact" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {/* Interests */}
+        {profile.interests[locale].length > 0 && (
+          <section aria-labelledby="about-interests" className="space-y-8">
+            <Rule index="05" label={t("interests")} />
+            <h2 id="about-interests" className="sr-only">
+              {t("interests")}
+            </h2>
+            <ul className="flex flex-wrap items-baseline gap-x-4 gap-y-2 font-display text-3xl font-bold tracking-tight md:text-5xl">
+              {profile.interests[locale].map((interest, index) => (
+                <li key={interest} className="flex items-baseline gap-4">
+                  <span className={index % 2 === 1 ? "text-muted-foreground" : undefined}>{interest}</span>
+                  {index < profile.interests[locale].length - 1 && (
+                    <span aria-hidden className="text-brand-orange">
+                      ✦
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </div>
-    </div>
+    </>
   );
 }

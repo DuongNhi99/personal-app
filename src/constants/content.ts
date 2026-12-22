@@ -9,15 +9,12 @@ export const PAGE_SIZE = 9;
 /** Words per minute used for the reading-time estimate. */
 export const READING_WPM = 220;
 
-/** The home page "Featured topics" grid: each one opens a filtered listing. */
-export const FEATURED_TOPICS = [
-  { key: "programming", href: { pathname: "/blog", query: { category: "programming" } }, icon: "code" },
-  { key: "frontend", href: { pathname: "/blog", query: { category: "frontend-development" } }, icon: "layout" },
-  { key: "ai", href: { pathname: "/blog", query: { category: "ai-machine-learning" } }, icon: "sparkles" },
-  { key: "projects", href: { pathname: "/apps" }, icon: "rocket" },
-  { key: "productivity", href: { pathname: "/apps", query: { category: "productivity" } }, icon: "zap" },
-  { key: "tutorials", href: { pathname: "/blog", query: { category: "tutorials" } }, icon: "book" },
-] as const;
+/**
+ * Upper bounds for the home page sections. The admin settings choose how many
+ * to show, but never more than these: the home page is a preview, and every
+ * section links to its full listing.
+ */
+export const HOME_LIMITS = { apps: 4, articles: 3, news: 4, skills: 6 } as const;
 
 export const SORT_OPTIONS = ["newest", "oldest", "featured"] as const;
 export type SortOption = (typeof SORT_OPTIONS)[number];

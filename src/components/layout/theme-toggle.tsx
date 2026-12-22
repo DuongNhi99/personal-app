@@ -26,8 +26,9 @@ export function ThemeToggle() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label={t("toggle")} />}>
-        <Sun className="rotate-0 scale-100 transition-transform dark:-rotate-90 dark:scale-0" />
-        <Moon className="absolute rotate-90 scale-0 transition-transform dark:rotate-0 dark:scale-100" />
+        {/* Keyed to the page theme (html.dark), not to the always-dark header it sits in. */}
+        <Sun className="rotate-0 scale-100 transition-transform [html.dark_&]:-rotate-90 [html.dark_&]:scale-0" />
+        <Moon className="absolute rotate-90 scale-0 transition-transform [html.dark_&]:rotate-0 [html.dark_&]:scale-100" />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-40">
         <DropdownMenuRadioGroup value={theme ?? "system"} onValueChange={(value) => setTheme(String(value))}>

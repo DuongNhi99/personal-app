@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -14,6 +14,15 @@ import "../globals.css";
 const inter = Inter({
   subsets: ["latin", "vietnamese"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+// Display face: oversized headlines. Variable, with the optical-size axis so
+// huge sizes get tighter, sharper letterforms. Has Vietnamese glyphs.
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-bricolage",
+  axes: ["opsz"],
   display: "swap",
 });
 
@@ -32,8 +41,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafafc" },
-    { media: "(prefers-color-scheme: dark)", color: "#101116" },
+    { media: "(prefers-color-scheme: light)", color: "#101326" },
+    { media: "(prefers-color-scheme: dark)", color: "#101326" },
   ],
 };
 
@@ -82,7 +91,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
   if (!hasLocale(routing.locales, locale)) notFound();
 
   return (
-    <html lang={locale} suppressHydrationWarning className={`${inter.variable} ${jetbrains.variable}`}>
+    <html lang={locale} suppressHydrationWarning className={`${inter.variable} ${bricolage.variable} ${jetbrains.variable}`}>
       <body className="min-h-dvh">
         <NextIntlClientProvider>
           <Providers>

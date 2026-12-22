@@ -29,7 +29,7 @@ function NavLinkList({ pathname, className }: { pathname: string | null; classNa
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "relative z-10 inline-flex h-9 items-center rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground",
+                "relative z-10 inline-flex h-9 items-center rounded-full px-3.5 text-sm font-medium text-muted-foreground transition-colors duration-150 hover:text-foreground",
                 active && "text-foreground",
               )}
             >
@@ -40,7 +40,7 @@ function NavLinkList({ pathname, className }: { pathname: string | null; classNa
               <motion.span
                 layoutId="site-nav-active"
                 aria-hidden
-                className="absolute inset-0 rounded-md bg-surface-2 ring-1 ring-border/70"
+                className="absolute inset-0 rounded-full bg-white/10 ring-1 ring-white/10"
                 transition={{ type: "spring", stiffness: 500, damping: 40, mass: 0.6 }}
               />
             )}

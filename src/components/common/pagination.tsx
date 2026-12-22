@@ -31,10 +31,10 @@ export async function Pagination({
   );
 
   const itemClass =
-    "inline-flex min-h-11 min-w-11 items-center justify-center gap-1 rounded-md border bg-card px-3 text-sm font-medium tabular-nums shadow-soft transition-colors hover:bg-surface-2";
+    "inline-flex min-h-12 min-w-12 items-center justify-center gap-1 rounded-full border bg-card px-4 font-mono text-sm font-medium tabular-nums transition-colors hover:border-foreground/40";
 
   return (
-    <nav aria-label={t("label")} className="mt-10 flex flex-wrap items-center justify-center gap-2">
+    <nav aria-label={t("label")} className="mt-14 flex flex-wrap items-center justify-center gap-2">
       {page > 1 ? (
         <Link href={pageHref(pathname, query, page - 1)} className={itemClass} rel="prev">
           <ChevronLeft className="size-4" aria-hidden />
@@ -54,7 +54,7 @@ export async function Pagination({
               href={pageHref(pathname, query, p)}
               aria-current={p === page ? "page" : undefined}
               aria-label={t("page", { page: p })}
-              className={cn(itemClass, p === page && "border-primary-solid bg-primary-solid text-primary-foreground shadow-none hover:bg-primary-solid")}
+              className={cn(itemClass, p === page && "border-foreground bg-foreground text-background hover:border-foreground")}
             >
               {p}
             </Link>

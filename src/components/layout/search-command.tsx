@@ -82,7 +82,7 @@ export function SearchCommand() {
       <Button
         variant="ghost"
         size="icon"
-        className="lg:w-56 lg:justify-start lg:gap-2 lg:border lg:border-border lg:bg-surface-2/70 lg:px-3 lg:text-muted-foreground lg:hover:bg-surface-2 xl:w-64"
+        className="lg:w-56 lg:justify-start lg:gap-2 lg:rounded-full lg:border lg:border-white/10 lg:bg-white/[0.06] lg:px-3.5 lg:text-muted-foreground lg:hover:bg-white/10 xl:w-64"
         onClick={() => setOpen(true)}
         aria-label={t("open")}
         aria-keyshortcuts="Control+K Meta+K"

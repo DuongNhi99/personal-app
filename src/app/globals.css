@@ -7,17 +7,29 @@
 
 /*
  * ============================================================================
- *  Personal Hub design system
- *  Modern 2D + subtle 3D · minimalist · editorial · mobile-first
+ *  Personal Hub design system: "night studio, daylight magazine"
  * ============================================================================
+ *
+ * Two surface families alternate down every page:
+ *   - stage: deep navy sections lit by coloured glows (hero, newsroom, page
+ *     headers, footer). Always dark, whatever the theme. Add `stage dark` to
+ *     an element and every token inside it switches to the night palette.
+ *   - paper: bright editorial sections (warm white in light mode, navy ink in
+ *     dark mode). The page default.
+ * One full-bleed colour block (electric blue) closes the home page.
+ *
+ * Type: Bricolage Grotesque for display (oversized, tight), Inter for reading,
+ * JetBrains Mono for labels (kickers, numbers, metadata).
+ *
+ * Colour identity: every app, article and news item gets a deterministic tone
+ * (blue, violet, cyan, orange; see src/lib/tone.ts) used by its artwork,
+ * hover light and accents. Tones are classes: `.tone-blue` etc.
  *
  * Breakpoints (mobile first, written for 320px and enhanced upwards):
  *   xs 375  standard phone     sm 431  large phone     md 744  tablet
  *   lg 1024 laptop             xl 1280 desktop         2xl 1440 large desktop
  *
- * Spacing follows an 8px rhythm (Tailwind steps 2, 4, 6, 8, 10, 12, 14, 16…).
- * Radii: md 8px (controls) · lg 12px (small surfaces) · xl 16px (cards)
- *        2xl 20px (feature panels).
+ * The admin CMS uses the same tokens with none of the decoration.
  */
 @theme {
   --breakpoint-xs: 23.4375rem;
@@ -27,17 +39,28 @@
   --breakpoint-xl: 80rem;
   --breakpoint-2xl: 90rem;
 
-  /* Reading column for articles: about 760px. */
-  --container-prose: 47.5rem;
-  --container-page: 76rem;
+  /* Reading column for articles: about 720px. */
+  --container-prose: 45rem;
+  --container-page: 80rem;
 
-  /* Brand palette. Decorative use (illustrations, tints, highlights). */
-  --color-brand-blue: #4169f5;
-  --color-brand-blue-soft: #6c8dff;
-  --color-brand-violet: #9273f6;
-  --color-brand-cyan: #60c9e8;
+  /* Brand palette. */
+  --color-brand-blue: #4263ff;
+  --color-brand-blue-soft: #8ea0ff;
+  --color-brand-violet: #8b5cf6;
+  --color-brand-cyan: #48d9f2;
+  --color-brand-orange: #ff7849;
+
+  /* Night surfaces (stage). */
+  --color-ink: #101326;
+  --color-midnight: #171a35;
+  --color-dusk: #202442;
+
+  /* Day surfaces. */
+  --color-paper: #f7f7fa;
+  --color-mist: #e9eaf1;
 
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
 }
 
 @theme inline {
@@ -45,10 +68,15 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-display: var(--font-bricolage), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Component headings (dialogs, admin) stay in the reading face. */
   --font-heading: var(--font-sans);
   --color-surface: var(--card);
   --color-surface-2: var(--surface-2);
   --color-primary-solid: var(--primary-solid);
+  --color-inverse: var(--inverse);
+  --color-inverse-foreground: var(--inverse-foreground);
+  --color-inverse-muted: var(--inverse-muted);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-violet: var(--violet);
@@ -68,73 +96,87 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-tone: var(--tone);
+  --color-tone-2: var(--tone-2);
+  --color-tone-ink: var(--tone-ink);
+  --color-tone-deep: var(--tone-deep);
 
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
   --radius-2xl: 1.25rem;
-  --radius-3xl: 1.5rem;
-  --radius-4xl: 2rem;
+  --radius-3xl: 1.75rem;
+  --radius-4xl: 2.25rem;
 
   --shadow-soft: var(--elevation-1);
   --shadow-lift: var(--elevation-2);
   --shadow-float: var(--elevation-3);
 }
 
-/* ---------- Light theme --------------------------------------------------- */
+/* ---------- Light theme (paper) ------------------------------------------ */
 :root {
   color-scheme: light;
-  --background: #fafafc;
-  --foreground: #171923;
+  --background: #f7f7fa;
+  --foreground: #101326;
   --card: #ffffff;
-  --card-foreground: #171923;
-  --surface-2: #f3f5fa;
+  --card-foreground: #101326;
+  --surface-2: #eeeff5;
   --popover: #ffffff;
-  --popover-foreground: #171923;
+  --popover-foreground: #101326;
   /*
-   * Primary Blue is #4169F5. Filled controls use it as is (white text 4.6:1).
-   * Blue *text* on the #FAFAFC background needs a hair more depth to reach
-   * WCAG AA, so `--primary` (used for links and accents) is #3F66F2.
+   * Electric Blue #4263FF fills controls (white text 4.7:1). As *text* on the
+   * warm white it is a shade short of AA, so `--primary` is a deeper #3452F0.
    */
-  --primary: #3f66f2;
-  --primary-solid: #4169f5;
+  --primary: #3452f0;
+  --primary-solid: #4263ff;
   --primary-foreground: #ffffff;
-  --secondary: #f3f5fa;
-  --secondary-foreground: #171923;
-  --muted: #f3f5fa;
-  /* Secondary text: #737B8C from the brief measures ~4.1:1; deepened for AA. */
-  --muted-foreground: #667080;
-  --accent: #eef2fe;
-  --accent-foreground: #2f55e0;
+  --secondary: #eeeff5;
+  --secondary-foreground: #101326;
+  --muted: #eeeff5;
+  --muted-foreground: #585d74;
+  --accent: #e8ebff;
+  --accent-foreground: #2a45dc;
   --destructive: #dc2626;
-  --success: #15803d;
+  --success: #12805a;
   --warning: #b45309;
-  --violet: #6a4fd8;
-  --border: #e8eaf0;
-  --input: #dde1ea;
-  --ring: #4169f5;
+  --violet: #6d3fe0;
+  --border: #e1e2eb;
+  --input: #d6d8e4;
+  --ring: #4263ff;
   --radius: 0.75rem;
-  --header-height: 3.75rem;
+  --header-height: 4rem;
 
-  --elevation-1: 0 1px 2px rgb(23 25 35 / 0.04);
-  --elevation-2: 0 1px 2px rgb(23 25 35 / 0.04), 0 12px 32px -16px rgb(23 25 35 / 0.18);
-  --elevation-3: 0 2px 4px rgb(23 25 35 / 0.04), 0 24px 48px -20px rgb(23 25 35 / 0.22);
+  /* Kept for older call sites: the stage palette. */
+  --inverse: #101326;
+  --inverse-foreground: #f2f3f8;
+  --inverse-muted: #a3a8c3;
 
-  /* Illustration materials (soft 3D). */
+  --elevation-1: 0 1px 2px rgb(16 19 38 / 0.05);
+  --elevation-2: 0 1px 2px rgb(16 19 38 / 0.05), 0 16px 40px -20px rgb(16 19 38 / 0.25);
+  --elevation-3: 0 2px 4px rgb(16 19 38 / 0.05), 0 32px 64px -28px rgb(16 19 38 / 0.35);
+
+  /* Window chrome inside the generated artwork. */
+  --win: rgb(255 255 255 / 0.94);
+  --win-line: #e3e6f3;
+  --win-ink: #c9cee6;
+
+  /* Soft-3D illustration materials (empty states). */
   --art-top: #ffffff;
-  --art-left: #e8ecf8;
-  --art-right: #d6ddf1;
+  --art-left: #e8ebf8;
+  --art-right: #d5dbf2;
   --art-line: #e6eaf5;
   --art-ink: #cbd3ea;
   --art-shadow: rgb(54 74 160 / 0.16);
   --art-rim: rgb(255 255 255 / 0.7);
-  --art-blue-1: #7d97ff;
-  --art-blue-2: #4169f5;
-  --art-violet-1: #c2b2fb;
-  --art-violet-2: #9273f6;
-  --art-cyan-1: #a5e3f4;
-  --art-cyan-2: #48b9db;
+  --art-blue-1: #8297ff;
+  --art-blue-2: #4263ff;
+  --art-violet-1: #b9a0fb;
+  --art-violet-2: #8b5cf6;
+  --art-cyan-1: #9eeaf8;
+  --art-cyan-2: #23b6d4;
+  --art-orange-1: #ffb08f;
+  --art-orange-2: #ff7849;
 
   /* Height of the standalone-mode tab bar; 0 unless it is shown. */
   --bottom-nav-h: 0px;
@@ -143,48 +185,127 @@
 /* ---------- Dark theme ---------------------------------------------------- */
 .dark {
   color-scheme: dark;
-  --background: #101116;
-  --foreground: #f5f6fa;
-  --card: #191b23;
-  --card-foreground: #f5f6fa;
-  --surface-2: #222530;
-  --popover: #1c1e27;
-  --popover-foreground: #f5f6fa;
-  /* Secondary Blue reads well as text on the dark background (6:1). */
-  --primary: #6c8dff;
-  --primary-solid: #4169f5;
+  --background: #0b0d1c;
+  --foreground: #f2f3f8;
+  --card: #151830;
+  --card-foreground: #f2f3f8;
+  --surface-2: #1d2140;
+  --popover: #171a35;
+  --popover-foreground: #f2f3f8;
+  --primary: #8ea0ff;
+  --primary-solid: #4263ff;
   --primary-foreground: #ffffff;
-  --secondary: #222530;
-  --secondary-foreground: #f5f6fa;
-  --muted: #222530;
-  --muted-foreground: #a2a7b5;
-  --accent: #1d2442;
-  --accent-foreground: #aebfff;
+  --secondary: #1d2140;
+  --secondary-foreground: #f2f3f8;
+  --muted: #1d2140;
+  --muted-foreground: #a3a8c3;
+  --accent: #1c2458;
+  --accent-foreground: #b4c0ff;
   --destructive: #f87171;
-  --success: #4ade80;
+  --success: #4ade9b;
   --warning: #fbbf24;
-  --violet: #b9a7fb;
-  --border: #2d303c;
-  --input: #363a48;
-  --ring: #6c8dff;
+  --violet: #b9a0fb;
+  --border: #262a4a;
+  --input: #30355a;
+  --ring: #8ea0ff;
 
-  --elevation-1: 0 1px 2px rgb(0 0 0 / 0.3);
-  --elevation-2: 0 1px 2px rgb(0 0 0 / 0.3), 0 16px 32px -16px rgb(0 0 0 / 0.65);
-  --elevation-3: 0 2px 4px rgb(0 0 0 / 0.3), 0 28px 56px -24px rgb(0 0 0 / 0.75);
+  --inverse: #171a35;
+  --inverse-foreground: #f2f3f8;
+  --inverse-muted: #a3a8c3;
 
-  --art-top: #262a3a;
-  --art-left: #1c1f2d;
-  --art-right: #161823;
-  --art-line: #30354b;
-  --art-ink: #3d4563;
+  --elevation-1: 0 1px 2px rgb(0 0 0 / 0.35);
+  --elevation-2: 0 1px 2px rgb(0 0 0 / 0.35), 0 18px 40px -18px rgb(0 0 0 / 0.7);
+  --elevation-3: 0 2px 4px rgb(0 0 0 / 0.35), 0 32px 64px -28px rgb(0 0 0 / 0.8);
+
+  --win: rgb(23 26 53 / 0.94);
+  --win-line: #2a2f55;
+  --win-ink: #3a4070;
+
+  --art-top: #262a48;
+  --art-left: #1b1e38;
+  --art-right: #14162b;
+  --art-line: #30355b;
+  --art-ink: #3d4573;
   --art-shadow: rgb(0 0 0 / 0.45);
   --art-rim: rgb(255 255 255 / 0.06);
-  --art-blue-1: #7d97ff;
-  --art-blue-2: #3a5fe6;
-  --art-violet-1: #b09cf9;
-  --art-violet-2: #7c5ce8;
-  --art-cyan-1: #8fdcf1;
-  --art-cyan-2: #2f9fc4;
+}
+
+/*
+ * Stage: a section that is always night, whatever the theme. Use it with the
+ * `dark` class (`className="stage dark"`) so `dark:` variants inside apply too.
+ * In dark mode it sits one step lighter than the page so it still reads as a
+ * distinct, lit surface.
+ */
+.stage {
+  --background: #101326;
+  --card: #171a35;
+  --surface-2: #202442;
+  --popover: #171a35;
+  --border: rgb(255 255 255 / 0.1);
+  --input: rgb(255 255 255 / 0.14);
+  --muted: #202442;
+  --muted-foreground: #a7acc8;
+  --accent: rgb(66 99 255 / 0.18);
+  --win: rgb(26 30 60 / 0.92);
+  --win-line: rgb(255 255 255 / 0.09);
+  --win-ink: rgb(255 255 255 / 0.16);
+}
+
+.dark .stage {
+  --background: #121633;
+  --card: #1a1e3d;
+  --surface-2: #232849;
+}
+
+/* The electric-blue colour block. */
+.block-electric {
+  --foreground: #ffffff;
+  --muted-foreground: rgb(255 255 255 / 0.86);
+  --border: rgb(255 255 255 / 0.22);
+  --primary: #ffffff;
+}
+
+/* Painting lives in a layer so `bg-*` utilities on the same element still win. */
+@layer components {
+  .stage {
+    background-color: var(--background);
+    color: var(--foreground);
+  }
+  .block-electric {
+    background-color: var(--color-brand-blue);
+    color: #fff;
+  }
+}
+
+/* ---------- Colour identities -------------------------------------------- */
+
+.tone-blue {
+  --tone: #4263ff;
+  --tone-2: #8b5cf6;
+  --tone-3: #48d9f2;
+  --tone-ink: #ffffff;
+  --tone-deep: #4263ff;
+}
+.tone-violet {
+  --tone: #8b5cf6;
+  --tone-2: #4263ff;
+  --tone-3: #ff7849;
+  --tone-ink: #ffffff;
+  --tone-deep: #7a45ef;
+}
+.tone-cyan {
+  --tone: #28c3e0;
+  --tone-2: #4263ff;
+  --tone-3: #b9f3ff;
+  --tone-ink: #101326;
+  --tone-deep: #28c3e0;
+}
+.tone-orange {
+  --tone: #ff7849;
+  --tone-2: #8b5cf6;
+  --tone-3: #ffd166;
+  --tone-ink: #101326;
+  --tone-deep: #ff7849;
 }
 
 /* Standalone-mode tab bar (installed app on phones). Hidden everywhere else. */
@@ -251,7 +372,7 @@
     text-wrap: pretty;
   }
   ::selection {
-    background: color-mix(in oklab, var(--primary) 22%, transparent);
+    background: color-mix(in oklab, var(--color-brand-blue) 28%, transparent);
   }
 }
 
@@ -277,29 +398,29 @@
   width: 100%;
   margin-inline: auto;
   max-width: var(--container-page);
-  padding-left: max(1rem, env(safe-area-inset-left));
-  padding-right: max(1rem, env(safe-area-inset-right));
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
   @variant md {
-    padding-left: max(1.5rem, env(safe-area-inset-left));
-    padding-right: max(1.5rem, env(safe-area-inset-right));
+    padding-left: max(2rem, env(safe-area-inset-left));
+    padding-right: max(2rem, env(safe-area-inset-right));
   }
   @variant lg {
-    padding-left: 2rem;
-    padding-right: 2rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
   }
   @variant 2xl {
-    max-width: 84rem;
+    max-width: 88rem;
   }
 }
 
-/* Vertical rhythm between page sections: 56 → 80 → 96px. */
+/* Vertical rhythm between page sections: 64 → 96 → 128px. */
 @utility section-y {
-  padding-block: 3.5rem;
+  padding-block: 4rem;
   @variant md {
-    padding-block: 5rem;
+    padding-block: 6rem;
   }
   @variant lg {
-    padding-block: 6rem;
+    padding-block: 8rem;
   }
 }
 
@@ -325,113 +446,251 @@
 
 /* ---------- Surfaces ----------------------------------------------------- */
 
-/* The one card surface used across the site. */
+/* Utility surface (forms, admin, sidebars). Content cards don't use it. */
 @utility panel {
   border-radius: var(--radius-xl);
   border: 1px solid var(--border);
   background-color: var(--card);
 }
 
-/* A quieter, borderless surface for grouped content. */
 @utility panel-muted {
   border-radius: var(--radius-xl);
   background-color: var(--surface-2);
 }
 
-/* Hover elevation for cards: pointer devices only, never on touch. */
+/* Hover for utility panels: the edge firms up. Pointer devices only. */
 @utility lift {
-  transition-property: transform, box-shadow, border-color;
+  transition-property: border-color;
   transition-duration: 200ms;
   transition-timing-function: var(--ease-soft);
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--elevation-2);
-      border-color: color-mix(in oklab, var(--border), var(--foreground) 8%);
+      border-color: color-mix(in oklab, var(--border), var(--foreground) 22%);
     }
+  }
+}
+
+/* Faint blueprint grid, faded towards the edges. For stage sections. */
+@utility grid-lines {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, #000 20%, transparent 75%);
+}
+
+/* Fine film grain over stage sections and artwork: kills gradient banding. */
+@utility grain {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.22;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+}
+
+/*
+ * Depth on hover for content cards: the card rises and its artwork casts
+ * light in the item's own tone. Pointer devices only; touch gets the press.
+ */
+@utility depth {
+  transition:
+    transform 450ms var(--ease-soft),
+    box-shadow 450ms var(--ease-soft);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-6px);
+    }
+    &:hover .depth-art {
+      box-shadow: 0 34px 60px -30px color-mix(in oklab, var(--tone, var(--color-brand-blue)) 75%, transparent);
+    }
+  }
+  &:active {
+    transform: scale(0.99);
   }
 }
 
 /* ---------- Typography --------------------------------------------------- */
 
+/* Few sizes, big jumps, display face. */
+@utility text-mega {
+  font-family: var(--font-display);
+  font-size: clamp(2.875rem, 0.9rem + 8.2vw, 8.75rem);
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  font-weight: 800;
+  font-variation-settings: "opsz" 96;
+}
+
 @utility text-display {
-  font-size: clamp(2.2rem, 5vw, 4.5rem);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  font-family: var(--font-display);
+  font-size: clamp(2.625rem, 1.1rem + 6vw, 6.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  font-weight: 800;
+  font-variation-settings: "opsz" 96;
 }
 
 @utility text-title {
-  font-size: clamp(1.8rem, 3vw, 2.75rem);
-  line-height: 1.15;
-  letter-spacing: -0.028em;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 1.3rem + 3.9vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 750;
+  font-variation-settings: "opsz" 96;
 }
 
 @utility text-section {
-  font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
-  line-height: 1.2;
-  letter-spacing: -0.024em;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.25rem + 3vw, 4rem);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 750;
+  font-variation-settings: "opsz" 96;
 }
 
-@utility text-eyebrow {
-  font-size: 0.8125rem;
-  line-height: 1.25rem;
+/* Card and story headlines. */
+@utility text-headline {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1.05rem + 1.8vw, 2.625rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+  font-variation-settings: "opsz" 72;
+}
+
+@utility text-teaser {
+  font-family: var(--font-display);
+  font-size: 1.3125rem;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  font-weight: 650;
+  font-variation-settings: "opsz" 36;
+}
+
+/* Large lead-in sentence: a bio or a pull quote. */
+@utility text-statement {
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 1.05rem + 2.3vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.04em;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  font-variation-settings: "opsz" 72;
+}
+
+/* Mono label: section numbers, kickers, metadata. */
+@utility text-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Kept for existing call sites: a kicker in the accent colour. */
+@utility text-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   color: var(--primary);
 }
 
 /* Brand gradient text, for one or two words at most. */
 @utility text-gradient {
-  background-image: linear-gradient(100deg, var(--color-brand-blue) 0%, var(--color-brand-violet) 55%, var(--color-brand-cyan) 110%);
+  background-image: linear-gradient(100deg, var(--color-brand-cyan) 0%, var(--color-brand-blue) 40%, var(--color-brand-violet) 75%, var(--color-brand-orange) 115%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
+  /* Descenders and diacritics stay inside the painted box. */
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
 }
 
 /* ---------- Motion -------------------------------------------------------
- * Micro-interactions 120–200ms · components 200–300ms · sections 300–450ms.
+ * Micro-interactions 120–200ms · components 250–450ms · sections 500–700ms.
  * All of it collapses under prefers-reduced-motion (rule above).
  */
 
 @keyframes enter {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(18px);
   }
 }
 
 /* Entrance for above-the-fold content; pure CSS so it runs before hydration. */
 @utility animate-enter {
-  animation: enter 420ms var(--ease-soft) both;
+  animation: enter 700ms var(--ease-soft) both;
   animation-delay: var(--enter-delay, 0ms);
 }
 
-/* Gentle idle bob for floating illustration pieces. */
 @keyframes float {
   0%,
   100% {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-5px);
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in oklab, currentColor 55%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 6px transparent;
   }
 }
 
 @keyframes reveal {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(32px);
   }
 }
 
-/* Sections fade in as they scroll into view, where the browser can do it
+@keyframes reveal-clip {
+  from {
+    clip-path: inset(12% 6% 12% 6% round 2rem);
+    opacity: 0.4;
+  }
+}
+
+/* Sections rise in as they scroll into view, where the browser can do it
    without JavaScript. Elsewhere they are simply visible. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .reveal {
       animation: reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 30%;
+      animation-range: entry 0% entry 35%;
+    }
+    /* Image reveal: artwork opens out of a smaller frame. */
+    .reveal-art {
+      animation: reveal-clip linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
     }
   }
 }
@@ -439,17 +698,17 @@
 /* ---------- Article body ------------------------------------------------- */
 
 .article-body {
-  --tw-prose-body: var(--foreground);
+  --tw-prose-body: color-mix(in oklab, var(--foreground) 88%, var(--background));
   --tw-prose-headings: var(--foreground);
   --tw-prose-links: var(--primary);
   --tw-prose-bold: var(--foreground);
-  --tw-prose-quotes: var(--muted-foreground);
-  --tw-prose-quote-borders: var(--primary);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-quote-borders: var(--color-brand-blue);
   --tw-prose-code: var(--foreground);
   --tw-prose-hr: var(--border);
   --tw-prose-th-borders: var(--border);
   --tw-prose-td-borders: var(--border);
-  --tw-prose-bullets: var(--muted-foreground);
+  --tw-prose-bullets: var(--color-brand-blue);
   --tw-prose-counters: var(--muted-foreground);
   --tw-prose-captions: var(--muted-foreground);
   overflow-wrap: anywhere;
@@ -457,15 +716,24 @@
 
 .article-body :where(h2, h3) {
   scroll-margin-top: calc(var(--header-height) + 1rem);
-  letter-spacing: -0.02em;
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+  font-variation-settings: "opsz" 48;
+}
+
+.article-body :where(h2) {
+  font-weight: 750;
 }
 
 .article-body :where(blockquote) {
-  border-left-width: 3px;
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
-  background: var(--surface-2);
-  padding: 0.75rem 1.25rem;
+  border-left-width: 4px;
+  padding: 0.25rem 0 0.25rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.25em;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
   font-style: normal;
+  font-weight: 500;
 }
 
 .article-body :where(blockquote p:first-of-type)::before,
@@ -486,25 +754,31 @@
 .article-body :where(img) {
   max-width: 100%;
   height: auto;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-2xl);
 }
 
-/* Code blocks scroll sideways instead of widening the page. */
+/* Code blocks: always a night panel, scrolling sideways instead of widening the page. */
 .article-body pre {
   max-width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  background: var(--muted);
-  color: var(--foreground);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  background: #101326;
+  color: #e6e8f5;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: var(--radius-2xl);
+  padding: 1.25rem 1.5rem;
   font-size: 0.85rem;
-  line-height: 1.6;
+  line-height: 1.7;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+.dark .article-body pre {
+  background: #121633;
 }
 
 .article-body :not(pre) > code {
-  background: var(--muted);
-  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--color-brand-blue) 10%, var(--card));
+  border: 1px solid color-mix(in oklab, var(--color-brand-blue) 18%, var(--border));
   border-radius: 0.35rem;
   padding: 0.1rem 0.35rem;
   font-weight: 500;
@@ -525,7 +799,45 @@
   margin: 0;
 }
 
-/* Syntax highlighting (highlight.js classes), light and dark. */
+/* Syntax highlighting (highlight.js classes) on the night code panel. */
+.article-body pre .hljs-comment,
+.article-body pre .hljs-quote {
+  color: #7b82a8;
+  font-style: italic;
+}
+.article-body pre .hljs-keyword,
+.article-body pre .hljs-selector-tag,
+.article-body pre .hljs-literal,
+.article-body pre .hljs-type {
+  color: #c4a5ff;
+}
+.article-body pre .hljs-string,
+.article-body pre .hljs-attr,
+.article-body pre .hljs-template-tag,
+.article-body pre .hljs-addition {
+  color: #7ee6c4;
+}
+.article-body pre .hljs-number,
+.article-body pre .hljs-built_in,
+.article-body pre .hljs-variable {
+  color: #ffa47f;
+}
+.article-body pre .hljs-title,
+.article-body pre .hljs-title.function_,
+.article-body pre .hljs-section {
+  color: #7fd8ff;
+}
+.article-body pre .hljs-name,
+.article-body pre .hljs-selector-class,
+.article-body pre .hljs-selector-id,
+.article-body pre .hljs-property {
+  color: #9fb0ff;
+}
+.article-body pre .hljs-deletion {
+  color: #ff8f8f;
+}
+
+/* Highlighted code outside articles (admin preview of raw markdown etc). */
 .hljs-comment,
 .hljs-quote {
   color: #6a737d;
@@ -535,65 +847,27 @@
 .hljs-selector-tag,
 .hljs-literal,
 .hljs-type {
-  color: #cf222e;
+  color: #8250df;
 }
 .hljs-string,
 .hljs-attr,
 .hljs-template-tag,
 .hljs-addition {
-  color: #0a3069;
+  color: #116329;
 }
 .hljs-number,
 .hljs-built_in,
 .hljs-variable {
-  color: #0550ae;
+  color: #b35900;
 }
 .hljs-title,
 .hljs-title.function_,
 .hljs-section {
-  color: #8250df;
+  color: #0550ae;
 }
-.hljs-name,
-.hljs-selector-class,
-.hljs-selector-id,
-.hljs-property {
-  color: #116329;
-}
-.hljs-deletion {
-  color: #82071e;
-}
-.dark .hljs-comment,
-.dark .hljs-quote {
-  color: #8b949e;
-}
-.dark .hljs-keyword,
-.dark .hljs-selector-tag,
-.dark .hljs-literal,
-.dark .hljs-type {
-  color: #ff7b72;
-}
-.dark .hljs-string,
-.dark .hljs-attr,
-.dark .hljs-template-tag,
-.dark .hljs-addition {
-  color: #a5d6ff;
-}
-.dark .hljs-number,
-.dark .hljs-built_in,
-.dark .hljs-variable {
-  color: #79c0ff;
-}
-.dark .hljs-title,
-.dark .hljs-title.function_,
-.dark .hljs-section {
-  color: #d2a8ff;
-}
-.dark .hljs-name,
-.dark .hljs-selector-class,
-.dark .hljs-selector-id,
-.dark .hljs-property {
-  color: #7ee787;
-}
-.dark .hljs-deletion {
-  color: #ffa198;
+
+/* Vietnamese stacks diacritics above and below the letters: the tight display
+   leading would make them touch the line above, so give those lines more air. */
+:lang(vi) :is(.text-mega, .text-display, .text-title, .text-section, .text-headline, .text-statement) {
+  line-height: 1.06;
 }

@@ -1,15 +1,16 @@
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "@/components/common/brand-icons";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { AppCard } from "@/components/apps/app-card";
 import { AppIcon } from "@/components/apps/app-icon";
 import { LaunchLink } from "@/components/apps/launch-link";
+import { AppArtwork } from "@/components/artwork/app-artwork";
 import { DevStatusBadge } from "@/components/common/badges";
 import { Tag } from "@/components/common/chip";
 import { Breadcrumbs } from "@/components/common/breadcrumbs";
-import { ContentCover } from "@/components/common/content-cover";
 import { FormattedDate } from "@/components/common/formatted-date";
 import { Markdown } from "@/components/common/markdown";
 import { UntranslatedNotice } from "@/components/common/untranslated-notice";
@@ -22,6 +23,8 @@ import { detailMetadata } from "@/lib/detail-metadata";
 import { slugParams } from "@/lib/static-params";
 import { hostname } from "@/lib/utils/format";
 import { absoluteUrl, contentPath, isExternalUrl as isExternal } from "@/lib/utils/url";
+import { cn } from "@/lib/utils";
+import { ON_TONE, toneClass } from "@/lib/tone";
 
 export function generateStaticParams() {
   return slugParams("application");
@@ -47,7 +50,7 @@ export default async function AppDetailPage({ params }: PageProps<"/[locale]/app
   const category = app.category?.name[locale];
 
   return (
-    <article className="container-page pt-6 pb-12 md:pt-10">
+    <article>
       <JsonLd
         data={[
           {
@@ -70,90 +73,108 @@ export default async function AppDetailPage({ params }: PageProps<"/[locale]/app
           ]),
         ]}
       />
-      <Breadcrumbs items={[{ label: tn("apps"), href: "/apps" }, { label: app.title }]} />
 
-      <header className="animate-enter mt-8 flex flex-col gap-6 md:mt-10 lg:flex-row lg:items-end lg:justify-between">
-        <div className="flex min-w-0 flex-col gap-5 sm:flex-row sm:items-start">
-          <AppIcon name={app.title} src={app.iconUrl} className="size-16 rounded-2xl text-2xl md:size-20 md:text-3xl" />
-          <div className="min-w-0">
-            <h1 className="text-title font-semibold">{app.title}</h1>
-            <div className="mt-2 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-              <DevStatusBadge status={app.devStatus} />
-              {category && <span>{category}</span>}
+      {/* The app's own colour block: identity, pitch and launch, beside its artwork. */}
+      <header className={cn("grain relative isolate overflow-hidden bg-tone-deep text-tone-ink", toneClass(app.id))} style={ON_TONE}>
+        <div aria-hidden className="absolute -top-1/3 -right-1/4 -z-10 size-[40rem] rounded-full bg-(--tone-3)/50 blur-[120px]" />
+        <div aria-hidden className="absolute -bottom-1/2 -left-1/4 -z-10 size-[36rem] rounded-full bg-(--tone-2)/50 blur-[120px]" />
+        <div className="container-page pt-6 pb-14 md:pt-8 md:pb-20 lg:pb-24">
+          <Breadcrumbs items={[{ label: tn("apps"), href: "/apps" }, { label: app.title }]} />
+
+          <div className="mt-8 grid items-center gap-10 md:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14">
+            <div className="animate-enter min-w-0">
+              <AppIcon name={app.title} src={app.iconUrl} seed={app.id} className="size-16 text-3xl ring-4 ring-white/25 md:size-20 md:text-4xl" />
+              <div className="mt-6 flex flex-wrap items-center gap-2.5">
+                <DevStatusBadge status={app.devStatus} className="border-current/30 bg-white/15 text-tone-ink" />
+                {category && <span className="text-kicker">{category}</span>}
+              </div>
+              <h1 className="text-display mt-4">{app.title}</h1>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed md:text-xl">{app.excerpt}</p>
+              <div className="mt-8 flex flex-col gap-3 xs:flex-row xs:flex-wrap md:mt-10">
+                {app.demoUrl ? (
+                  <LaunchLink href={app.demoUrl} size="xl" variant="light">
+                    {t("launch")}
+                    {isExternal(app.demoUrl) && <ArrowUpRight aria-hidden />}
+                  </LaunchLink>
+                ) : (
+                  <p className="inline-flex min-h-13 items-center rounded-full border border-dashed border-current/40 px-6 text-sm">{t("noDemo")}</p>
+                )}
+                {app.githubUrl && (
+                  <Button
+                    size="xl"
+                    variant="glass"
+                    className="border-current/30 text-tone-ink"
+                    nativeButton={false}
+                    render={<a href={app.githubUrl} target="_blank" rel="noopener noreferrer" />}
+                  >
+                    <GithubIcon />
+                    {t("sourceCode")}
+                  </Button>
+                )}
+              </div>
             </div>
-            <p className="mt-4 max-w-2xl text-base text-muted-foreground md:text-lg">{app.excerpt}</p>
+
+            <div className="animate-enter [--enter-delay:150ms] lg:[perspective:80rem]">
+              {app.coverUrl ? (
+                <figure className="overflow-hidden rounded-[1.75rem] bg-card shadow-[0_40px_80px_-30px_rgb(10_12_30/0.6)] ring-1 ring-white/30 lg:[transform:rotateY(-8deg)_rotateX(3deg)]">
+                  <div aria-hidden className="flex h-10 items-center gap-1.5 border-b border-black/5 bg-surface-2 px-4">
+                    <span className="size-2.5 rounded-full bg-[#ff6b6b]" />
+                    <span className="size-2.5 rounded-full bg-[#ffc24b]" />
+                    <span className="size-2.5 rounded-full bg-[#3ddc97]" />
+                    {app.demoUrl && isExternal(app.demoUrl) && (
+                      <span className="mx-auto hidden max-w-xs truncate rounded-full bg-card px-3 py-0.5 font-mono text-xs text-muted-foreground sm:block">
+                        {hostname(app.demoUrl)}
+                      </span>
+                    )}
+                  </div>
+                  <div className="relative aspect-[16/10]">
+                    <Image
+                      src={app.coverUrl}
+                      alt={t("coverAlt", { name: app.title })}
+                      fill
+                      loading="eager"
+                      fetchPriority="high"
+                      sizes="(min-width: 1024px) 50vw, 100vw"
+                      className="object-cover"
+                      unoptimized={app.coverUrl.endsWith(".svg")}
+                    />
+                  </div>
+                </figure>
+              ) : (
+                <AppArtwork
+                  seed={app.id}
+                  name={app.title}
+                  categorySlug={app.category?.slug}
+                  className="aspect-[4/3] rounded-[1.75rem] shadow-[0_40px_80px_-30px_rgb(10_12_30/0.6)] ring-1 ring-white/30 lg:[transform:rotateY(-8deg)_rotateX(3deg)]"
+                />
+              )}
+            </div>
           </div>
-        </div>
-        <div className="flex flex-col gap-2 xs:flex-row lg:shrink-0">
-          {app.demoUrl ? (
-            <LaunchLink href={app.demoUrl} size="lg">
-              {t("launch")}
-              {isExternal(app.demoUrl) && <ArrowUpRight aria-hidden />}
-            </LaunchLink>
-          ) : (
-            <p className="rounded-lg border border-dashed px-4 py-2.5 text-sm text-muted-foreground">{t("noDemo")}</p>
-          )}
-          {app.githubUrl && (
-            <Button
-              size="lg"
-              variant="outline"
-              nativeButton={false}
-              render={<a href={app.githubUrl} target="_blank" rel="noopener noreferrer" />}
-            >
-              <GithubIcon />
-              {t("sourceCode")}
-            </Button>
-          )}
         </div>
       </header>
 
-      {app.coverUrl && (
-        <figure className="panel mt-10 overflow-hidden rounded-2xl shadow-float md:mt-12">
-          <div aria-hidden className="flex h-9 items-center gap-1.5 border-b bg-surface-2/70 px-4">
-            <span className="size-2.5 rounded-full bg-border" />
-            <span className="size-2.5 rounded-full bg-border" />
-            <span className="size-2.5 rounded-full bg-border" />
-            {app.demoUrl && isExternal(app.demoUrl) && (
-              <span className="mx-auto hidden max-w-xs truncate rounded-md bg-card px-3 py-0.5 text-xs text-muted-foreground sm:block">
-                {hostname(app.demoUrl)}
-              </span>
-            )}
-          </div>
-          <ContentCover
-            src={app.coverUrl}
-            alt={t("coverAlt", { name: app.title })}
-            seed={app.id}
-            type="application"
-            categorySlug={app.category?.slug}
-            priority
-            sizes="(min-width: 1344px) 1280px, 100vw"
-            className="md:aspect-[2/1]"
-          />
-        </figure>
-      )}
-
-      <div className="mt-12 grid grid-cols-1 gap-12 md:mt-16 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="min-w-0 space-y-12">
+      <div className="container-page grid grid-cols-1 gap-14 pt-14 pb-20 md:pt-20 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-20">
+        <div className="min-w-0 space-y-16 md:space-y-20">
           {app.features.length > 0 && (
-            <section aria-labelledby="app-features">
-              <h2 id="app-features" className="text-section font-semibold">
+            <section aria-labelledby="app-features" className={toneClass(app.id)}>
+              <h2 id="app-features" className="text-section">
                 {t("features")}
               </h2>
-              <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {app.features.map((feature) => (
-                  <li key={feature} className="panel-muted flex gap-3 rounded-xl p-4 text-sm">
-                    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-primary-solid text-white">
-                      <Check className="size-3" strokeWidth={3} aria-hidden />
+              <ol className="mt-8 grid grid-cols-1 gap-x-10 sm:grid-cols-2 md:mt-10">
+                {app.features.map((feature, index) => (
+                  <li key={feature} className="flex gap-5 border-t-2 border-foreground py-6">
+                    <span aria-hidden className="font-display text-3xl leading-none font-extrabold tracking-tighter text-tone tabular-nums">
+                      {String(index + 1).padStart(2, "0")}
                     </span>
-                    {feature}
+                    <span className="text-[1.0625rem] leading-snug font-medium">{feature}</span>
                   </li>
                 ))}
-              </ul>
+              </ol>
             </section>
           )}
           {app.content.trim() && (
             <section aria-labelledby="app-about">
-              <h2 id="app-about" className="text-section mb-6 font-semibold">
+              <h2 id="app-about" className="text-section mb-8">
                 {t("about")}
               </h2>
               <Markdown source={app.content} className="md:prose-base" />
@@ -161,49 +182,51 @@ export default async function AppDetailPage({ params }: PageProps<"/[locale]/app
           )}
         </div>
 
-        <aside aria-labelledby="app-info" className="panel h-fit p-5 lg:sticky lg:top-[calc(var(--header-height)+1.5rem)]">
-          <h2 id="app-info" className="text-sm font-semibold">
+        <aside aria-labelledby="app-info" className="h-fit lg:sticky lg:top-[calc(var(--header-height)+2rem)]">
+          <h2 id="app-info" className="text-kicker border-b-2 border-foreground pb-3">
             {t("projectInfo")}
           </h2>
-          <dl className="mt-2 divide-y text-sm [&>div]:py-3 [&>div:last-child]:pb-0">
+          <dl className="divide-y text-[0.9375rem] [&>div]:py-4">
             <div>
-              <dt className="text-muted-foreground">{t("statusLabel")}</dt>
-              <dd className="mt-1">
+              <dt className="text-kicker text-[0.65rem] text-muted-foreground">{t("statusLabel")}</dt>
+              <dd className="mt-2">
                 <DevStatusBadge status={app.devStatus} />
               </dd>
             </div>
             {category && (
               <div>
-                <dt className="text-muted-foreground">{t("categoryLabel")}</dt>
-                <dd className="mt-1">{category}</dd>
+                <dt className="text-kicker text-[0.65rem] text-muted-foreground">{t("categoryLabel")}</dt>
+                <dd className="mt-1 font-medium">{category}</dd>
               </div>
             )}
             {app.technologies.length > 0 && (
               <div>
-                <dt className="text-muted-foreground">{t("techStack")}</dt>
-                <dd className="mt-2 flex flex-wrap gap-1.5">
+                <dt className="text-kicker text-[0.65rem] text-muted-foreground">{t("techStack")}</dt>
+                <dd className="mt-2.5 flex flex-wrap gap-1.5">
                   {app.technologies.map((tech) => (
-                    <Tag key={tech}>{tech}</Tag>
+                    <Tag key={tech} className="px-3 py-1 text-xs text-foreground">
+                      {tech}
+                    </Tag>
                   ))}
                 </dd>
               </div>
             )}
             <div>
-              <dt className="text-muted-foreground">{t("published")}</dt>
-              <dd className="mt-1">
+              <dt className="text-kicker text-[0.65rem] text-muted-foreground">{t("published")}</dt>
+              <dd className="mt-1 font-medium">
                 <FormattedDate value={app.publishedAt} style="long" />
               </dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">{t("lastUpdated")}</dt>
-              <dd className="mt-1">
+              <dt className="text-kicker text-[0.65rem] text-muted-foreground">{t("lastUpdated")}</dt>
+              <dd className="mt-1 font-medium">
                 <FormattedDate value={app.updatedAt} style="long" />
               </dd>
             </div>
             {app.demoUrl && (
               <div>
-                <dt className="text-muted-foreground">{t("demoUrl")}</dt>
-                <dd className="mt-1 break-all">
+                <dt className="text-kicker text-[0.65rem] text-muted-foreground">{t("demoUrl")}</dt>
+                <dd className="mt-1 font-medium break-all">
                   {isExternal(app.demoUrl) ? (
                     <a href={app.demoUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                       {hostname(app.demoUrl)}
@@ -216,8 +239,8 @@ export default async function AppDetailPage({ params }: PageProps<"/[locale]/app
             )}
             {app.githubUrl && (
               <div>
-                <dt className="text-muted-foreground">{t("repository")}</dt>
-                <dd className="mt-1 break-all">
+                <dt className="text-kicker text-[0.65rem] text-muted-foreground">{t("repository")}</dt>
+                <dd className="mt-1 font-medium break-all">
                   <a href={app.githubUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
                     {hostname(app.githubUrl)}
                   </a>
@@ -229,17 +252,19 @@ export default async function AppDetailPage({ params }: PageProps<"/[locale]/app
       </div>
 
       {relatedApps.length > 0 && (
-        <section aria-labelledby="related-apps" className="reveal mt-16 border-t pt-12 md:mt-20 md:pt-16">
-          <h2 id="related-apps" className="text-section mb-6 font-semibold md:mb-8">
-            {t("related")}
-          </h2>
-          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-            {relatedApps.map((item) => (
-              <li key={item.id}>
-                <AppCard app={item} />
-              </li>
-            ))}
-          </ul>
+        <section aria-labelledby="related-apps" className="reveal border-t bg-card">
+          <div className="container-page section-y">
+            <h2 id="related-apps" className="text-section mb-10 md:mb-14">
+              {t("related")}
+            </h2>
+            <ul className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+              {relatedApps.map((item) => (
+                <li key={item.id}>
+                  <AppCard app={item} />
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       )}
     </article>

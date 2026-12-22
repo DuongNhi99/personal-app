@@ -92,13 +92,18 @@
     "contact": "Liên hệ",
     "sendMessage": "Gửi tin nhắn",
     "copyright": "© {year} {name}. Bảo lưu mọi quyền.",
-    "builtWith": "Xây dựng với Next.js và Supabase."
+    "builtWith": "Xây dựng với Next.js và Supabase.",
+    "closingKicker": "Liên hệ",
+    "closingTitle": "Có ý tưởng? Cùng làm nhé.",
+    "closingText": "Mình luôn sẵn lòng hợp tác, làm dự án phụ và trò chuyện về web.",
+    "cta": "Bắt đầu trò chuyện",
+    "backToTop": "Lên đầu trang"
   },
   "home": {
     "hero": {
       "greeting": "Xin chào, mình là",
       "exploreApps": "Khám phá ứng dụng",
-      "readArticles": "Đọc bài viết",
+      "readArticles": "Khám phá blog",
       "aboutMe": "Về mình",
       "stats": {
         "apps": "{count, plural, other {ứng dụng}}",
@@ -112,57 +117,33 @@
       }
     },
     "featuredApps": {
-      "title": "Ứng dụng nổi bật",
+      "title": "Những thứ mình đã làm",
       "description": "Những công cụ và dự án mình đã xây dựng và vẫn đang dùng.",
       "viewAll": "Tất cả ứng dụng",
-      "empty": "Chưa có ứng dụng nào được đăng."
+      "kicker": "Thư viện ứng dụng",
+      "libraryKicker": "Toàn bộ thư viện",
+      "library": "{count, plural, other {# ứng dụng để khám phá}}"
     },
     "latestArticles": {
       "title": "Bài viết mới",
       "description": "Ghi chép về lập trình, web và các công cụ mình sử dụng.",
       "viewAll": "Tất cả bài viết",
-      "empty": "Chưa có bài viết nào được đăng."
+      "kicker": "Ghi chép"
     },
     "latestNews": {
       "title": "Tin công nghệ",
       "description": "Cập nhật và tóm tắt ngắn, luôn dẫn nguồn gốc.",
-      "viewAll": "Tất cả tin tức"
-    },
-    "topics": {
-      "title": "Chủ đề nổi bật",
-      "description": "Đi thẳng đến nội dung bạn quan tâm.",
-      "items": {
-        "programming": {
-          "title": "Lập trình",
-          "description": "Ngôn ngữ, mẫu thiết kế và kinh nghiệm"
-        },
-        "frontend": {
-          "title": "Frontend",
-          "description": "React, Next.js, CSS và khả năng truy cập"
-        },
-        "ai": {
-          "title": "AI & học máy",
-          "description": "Ứng dụng AI vào công việc thực tế"
-        },
-        "projects": {
-          "title": "Dự án",
-          "description": "Mọi thứ mình đã xây dựng"
-        },
-        "productivity": {
-          "title": "Năng suất",
-          "description": "Ứng dụng giúp tiết kiệm thời gian"
-        },
-        "tutorials": {
-          "title": "Hướng dẫn",
-          "description": "Hướng dẫn từng bước"
-        }
-      }
+      "viewAll": "Tất cả tin tức",
+      "kicker": "Bản tin"
     },
     "about": {
       "title": "Về mình",
       "cta": "Tìm hiểu thêm",
       "skills": "Kỹ năng",
-      "interests": "Sở thích"
+      "kicker": "Hồ sơ",
+      "now": "Hiện tại",
+      "based": "Sống tại",
+      "contact": "Liên hệ"
     }
   },
   "apps": {
@@ -198,7 +179,10 @@
     "demoUrl": "Địa chỉ",
     "internalApp": "Thuộc trang này",
     "repository": "Kho mã",
-    "related": "Ứng dụng liên quan"
+    "related": "Ứng dụng liên quan",
+    "spotlight": "Tiêu điểm",
+    "libraryMeta": "{count, plural, other {# ứng dụng}}",
+    "overview": "Tổng quan"
   },
   "blog": {
     "eyebrow": "Bài viết",
@@ -215,7 +199,8 @@
     "tags": "Thẻ",
     "readingProgress": "Tiến độ đọc",
     "toc": "Mục lục",
-    "related": "Bài viết liên quan"
+    "related": "Bài viết liên quan",
+    "meta": "{count, plural, other {# bài viết}}"
   },
   "news": {
     "eyebrow": "Cập nhật",
@@ -249,7 +234,8 @@
     "sourceAttribution": "Nguồn: {source}",
     "readOriginal": "Đọc bài gốc",
     "opensInNewTab": "(mở trong thẻ mới)",
-    "related": "Tin khác"
+    "related": "Tin khác",
+    "meta": "{count, plural, other {# tin}}"
   },
   "share": {
     "label": "Chia sẻ",
@@ -278,7 +264,15 @@
     "interests": "Sở thích",
     "contactTitle": "Cùng trò chuyện",
     "contactText": "Bạn có câu hỏi, ý tưởng hay dự án muốn trao đổi? Hãy gửi tin nhắn cho mình.",
-    "contactCta": "Liên hệ"
+    "contactCta": "Liên hệ",
+    "skillsTitle": "Bộ công cụ",
+    "skillsText": "Ngôn ngữ, framework và phương pháp mình dùng hằng ngày.",
+    "facts": {
+      "location": "Sống tại",
+      "apps": "Ứng dụng",
+      "articles": "Bài viết",
+      "skills": "Kỹ năng chính"
+    }
   },
   "contact": {
     "eyebrow": "Liên hệ",
@@ -797,8 +791,8 @@
         "home": {
           "heroHeadline": "Tiêu đề chính",
           "heroDescription": "Đoạn giới thiệu",
-          "featuredAppsLimit": "Số ứng dụng nổi bật hiển thị",
-          "latestArticlesLimit": "Số bài viết mới hiển thị"
+          "featuredAppsLimit": "Số ứng dụng nổi bật hiển thị (tối đa 4)",
+          "latestArticlesLimit": "Số bài viết mới hiển thị (tối đa 3)"
         },
         "seo": {
           "title": "Tiêu đề mặc định",

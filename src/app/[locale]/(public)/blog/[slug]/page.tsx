@@ -22,6 +22,7 @@ import { detailMetadata } from "@/lib/detail-metadata";
 import { slugParams } from "@/lib/static-params";
 import { extractToc } from "@/lib/utils/toc";
 import { absoluteUrl, contentPath } from "@/lib/utils/url";
+import { toneClass } from "@/lib/tone";
 
 export function generateStaticParams() {
   return slugParams("article");
@@ -90,18 +91,19 @@ export default async function ArticlePage({ params }: PageProps<"/[locale]/blog/
             <Breadcrumbs items={[{ label: tn("blog"), href: "/blog" }, { label: article.title }]} />
           </div>
 
-          <header className="animate-enter mx-auto mt-8 max-w-prose md:mt-10">
+          <header className={`animate-enter mx-auto mt-10 max-w-prose md:mt-16 ${toneClass(article.id)}`}>
             {article.category && (
               <Link
                 href={{ pathname: "/blog", query: { category: article.category.slug } }}
-                className="text-eyebrow inline-flex min-h-9 items-center hover:underline"
+                className="text-kicker inline-flex min-h-9 items-center gap-2.5 hover:text-primary"
               >
+                <span aria-hidden className="h-0.5 w-6 rounded-full bg-tone" />
                 {category}
               </Link>
             )}
-            <h1 className="text-title mt-1 font-semibold">{article.title}</h1>
-            <p className="mt-5 text-lg text-muted-foreground md:text-xl md:leading-relaxed">{article.excerpt}</p>
-            <div className="mt-8 border-t pt-6">
+            <h1 className="text-title mt-3">{article.title}</h1>
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground md:text-[1.375rem] md:leading-relaxed">{article.excerpt}</p>
+            <div className="mt-8 border-t-2 border-foreground pt-6">
               <ArticleMeta
                 profile={settings.profile}
                 locale={locale}
@@ -112,7 +114,8 @@ export default async function ArticlePage({ params }: PageProps<"/[locale]/blog/
             </div>
           </header>
 
-          {article.coverUrl && (
+          {/* Always a cover: the upload, or the article's generated artwork. */}
+          {(
             <ContentCover
               src={article.coverUrl}
               alt=""
@@ -121,7 +124,7 @@ export default async function ArticlePage({ params }: PageProps<"/[locale]/blog/
               categorySlug={article.category?.slug}
               priority
               sizes="(min-width: 1024px) 64rem, 100vw"
-              className="mx-auto mt-10 max-w-5xl rounded-2xl border md:aspect-[2/1]"
+              className="reveal-art mx-auto mt-10 max-w-6xl rounded-3xl md:mt-14 md:aspect-[21/9] md:rounded-4xl"
             />
           )}
 
@@ -164,17 +167,19 @@ export default async function ArticlePage({ params }: PageProps<"/[locale]/blog/
       </article>
 
       {relatedArticles.length > 0 && (
-        <section aria-labelledby="related-articles" className="container-page reveal border-t pt-12 pb-4 md:pt-16">
-          <h2 id="related-articles" className="text-section mb-6 font-semibold md:mb-8">
-            {t("related")}
-          </h2>
-          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-            {relatedArticles.map((item) => (
-              <li key={item.id}>
-                <ArticleCard article={item} />
-              </li>
-            ))}
-          </ul>
+        <section aria-labelledby="related-articles" className="reveal mt-8 border-t bg-card">
+          <div className="container-page section-y">
+            <h2 id="related-articles" className="text-section mb-10 md:mb-14">
+              {t("related")}
+            </h2>
+            <ul className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+              {relatedArticles.map((item) => (
+                <li key={item.id}>
+                  <ArticleCard article={item} />
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       )}
     </>

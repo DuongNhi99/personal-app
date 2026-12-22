@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, Menu } from "lucide-react";
+import { ArrowUpRight, Menu } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Suspense, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -9,10 +9,14 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { NAV_ITEMS, isActivePath } from "@/constants/navigation";
 import { cn } from "@/lib/utils";
 import { LanguageList } from "./language-switcher";
-import { NAV_ICONS } from "./nav-icons";
 import { SiteLogo } from "./site-logo";
 import { ThemeSegmented } from "./theme-toggle";
 
+/**
+ * Phone navigation: a full-screen night overlay with the pages set large and
+ * numbered, then language and theme at the bottom within thumb reach. Search
+ * stays in the header bar, one tap away.
+ */
 export function MobileNav({ siteName, logoUrl }: { siteName: string; logoUrl?: string }) {
   const t = useTranslations("navigation");
   const tc = useTranslations("common");
@@ -24,22 +28,28 @@ export function MobileNav({ siteName, logoUrl }: { siteName: string; logoUrl?: s
       <SheetTrigger render={<Button variant="ghost" size="icon" aria-label={tc("openMenu")} />}>
         <Menu aria-hidden />
       </SheetTrigger>
-      <SheetContent side="right" className="w-[min(22rem,100vw)] gap-0 overflow-y-auto pb-safe">
-        <SheetHeader className="h-(--header-height) flex-row items-center gap-2.5 border-b py-0 pt-safe">
-          <SiteLogo siteName={siteName} logoUrl={logoUrl} className="size-7" />
-          <SheetTitle className="truncate font-semibold">{siteName}</SheetTitle>
+      <SheetContent
+        side="right"
+        className="stage dark gap-0 overflow-y-auto border-0 bg-ink pb-safe data-[side=right]:w-full data-[side=right]:sm:max-w-md [&>[data-slot=sheet-close]]:top-[calc(env(safe-area-inset-top)+0.75rem)] [&>[data-slot=sheet-close]]:right-4 [&>[data-slot=sheet-close]]:size-11"
+      >
+        <div aria-hidden className="pointer-events-none absolute -top-32 -right-32 size-96 rounded-full bg-brand-blue/40 blur-[100px]" />
+        <div aria-hidden className="pointer-events-none absolute bottom-0 -left-40 size-80 rounded-full bg-brand-violet/30 blur-[100px]" />
+
+        <SheetHeader className="relative h-(--header-height) flex-row items-center gap-2.5 px-5 py-0 pt-safe box-content">
+          <SiteLogo siteName={siteName} logoUrl={logoUrl} className="size-8" />
+          <SheetTitle className="truncate font-display text-lg font-bold">{siteName}</SheetTitle>
           <SheetDescription className="sr-only">{t("drawerDescription")}</SheetDescription>
         </SheetHeader>
 
-        <nav aria-label={t("label")} className="p-3">
+        <nav aria-label={t("label")} className="relative px-5 pt-6">
           <Suspense fallback={<DrawerLinks pathname={null} onNavigate={close} />}>
             <ActiveDrawerLinks onNavigate={close} />
           </Suspense>
         </nav>
 
-        <div className="mt-auto space-y-5 border-t p-4">
-          <section className="space-y-2.5" aria-labelledby="drawer-language">
-            <h2 id="drawer-language" className="text-xs font-medium text-muted-foreground">
+        <div className="relative mt-auto space-y-6 px-5 pt-10 pb-6">
+          <section className="space-y-3" aria-labelledby="drawer-language">
+            <h2 id="drawer-language" className="text-kicker text-[0.68rem] text-muted-foreground">
               {tc("language.label")}
             </h2>
             <Suspense fallback={null}>
@@ -47,8 +57,8 @@ export function MobileNav({ siteName, logoUrl }: { siteName: string; logoUrl?: s
             </Suspense>
           </section>
 
-          <section className="space-y-2.5" aria-labelledby="drawer-theme">
-            <h2 id="drawer-theme" className="text-xs font-medium text-muted-foreground">
+          <section className="space-y-3" aria-labelledby="drawer-theme">
+            <h2 id="drawer-theme" className="text-kicker text-[0.68rem] text-muted-foreground">
               {tc("theme.label")}
             </h2>
             <ThemeSegmented />
@@ -67,35 +77,32 @@ function ActiveDrawerLinks({ onNavigate }: { onNavigate: () => void }) {
 function DrawerLinks({ pathname, onNavigate }: { pathname: string | null; onNavigate: () => void }) {
   const t = useTranslations("navigation");
   return (
-    <ul className="space-y-1">
-      {NAV_ITEMS.map((item) => {
+    <ol className="border-t border-white/10">
+      {NAV_ITEMS.map((item, index) => {
         const active = pathname !== null && isActivePath(pathname, item.href);
-        const Icon = NAV_ICONS[item.key];
         return (
-          <li key={item.key}>
+          <li key={item.key} className="border-b border-white/10">
             <Link
               href={item.href}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
-              className={cn(
-                "group flex min-h-12 items-center gap-3 rounded-lg px-3 text-[0.9375rem] font-medium transition-colors active:bg-surface-2",
-                active ? "bg-accent text-accent-foreground" : "hover:bg-surface-2",
-              )}
+              className="group flex min-h-16 items-center gap-4 py-2 transition-colors active:text-brand-cyan"
             >
-              <span
-                className={cn(
-                  "grid size-8 place-items-center rounded-md bg-surface-2 text-muted-foreground",
-                  active && "bg-card text-primary shadow-soft",
-                )}
-              >
-                <Icon className="size-4" aria-hidden />
+              <span className={cn("text-kicker w-6 text-[0.68rem] text-muted-foreground", active && "text-brand-cyan")}>
+                {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="flex-1">{t(item.key)}</span>
-              <ChevronRight className="size-4 text-muted-foreground/60" aria-hidden />
+              <span className={cn("flex-1 font-display text-[2rem] leading-none font-bold tracking-[-0.04em]", active ? "text-white" : "text-white/75")}>
+                {t(item.key)}
+              </span>
+              {active ? (
+                <span className="size-2.5 rounded-full bg-brand-cyan" aria-hidden />
+              ) : (
+                <ArrowUpRight className="size-5 text-white/40" aria-hidden />
+              )}
             </Link>
           </li>
         );
       })}
-    </ul>
+    </ol>
   );
 }

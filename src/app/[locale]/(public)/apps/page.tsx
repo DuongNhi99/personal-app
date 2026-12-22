@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getFormatter, getTranslations } from "next-intl/server";
 import { Suspense } from "react";
 import { AppCard } from "@/components/apps/app-card";
+import { AppIcon } from "@/components/apps/app-icon";
 import { EmptyState } from "@/components/common/empty-state";
 import { ListFilters, ListFiltersFallback } from "@/components/common/list-filters";
 import { CardGridSkeleton } from "@/components/common/list-skeleton";
@@ -12,6 +13,7 @@ import type { Locale } from "@/i18n/routing";
 import { filterItems, getApplications, getCategories, paginate } from "@/lib/data/content";
 import { pageMetadata } from "@/lib/seo";
 import { hasActiveFilters, readFilters } from "@/lib/utils/search-params";
+import type { ApplicationSummary } from "@/types/content";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/apps">): Promise<Metadata> {
   const { locale } = (await params) as { locale: Locale };
@@ -19,14 +21,50 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/apps">):
   return pageMetadata({ locale, title: t("title"), description: t("description"), pathFor: () => "/apps" });
 }
 
+/** Header figure: the library's icons fanned out in depth, and how many there are. */
+async function LibraryFigure({ apps }: { apps: ApplicationSummary[] }) {
+  const [t, format] = await Promise.all([getTranslations("apps"), getFormatter()]);
+  const shown = apps.slice(0, 4);
+  return (
+    <div className="flex items-end gap-6 lg:flex-col lg:items-end">
+      {shown.length > 0 && (
+        <div aria-hidden className="flex pl-3 [perspective:40rem]">
+          {shown.map((app, i) => (
+            <span
+              key={app.id}
+              className="-ml-3 block transition-transform duration-500 ease-(--ease-soft) first:ml-0 hover:-translate-y-2"
+              style={{ transform: `rotateY(-18deg) rotateZ(${(i - 1.5) * 5}deg) translateY(${Math.abs(i - 1.5) * 6}px)`, zIndex: 10 - i }}
+            >
+              <AppIcon name={app.title} src={app.iconUrl} seed={app.id} className="size-14 text-2xl ring-4 ring-ink md:size-20 md:text-3xl" />
+            </span>
+          ))}
+        </div>
+      )}
+      <p className="lg:text-right">
+        <span className="block font-display text-5xl leading-none font-extrabold tracking-tighter text-white tabular-nums md:text-7xl">
+          {format.number(apps.length, { minimumIntegerDigits: 2 })}
+        </span>
+        <span className="text-kicker mt-2 block text-muted-foreground">{t("libraryMeta", { count: apps.length })}</span>
+      </p>
+    </div>
+  );
+}
+
 export default async function AppsPage({ params, searchParams }: PageProps<"/[locale]/apps">) {
   const { locale } = (await params) as { locale: Locale };
-  const t = await getTranslations("apps");
+  const [t, apps] = await Promise.all([getTranslations("apps"), getApplications(locale)]);
 
   return (
     <>
-      <PageHeader eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
-      <div className="container-page">
+      <PageHeader
+        variant="stage"
+        index="01"
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        description={t("description")}
+        aside={<LibraryFigure apps={apps.filter((app) => app.isFeatured).concat(apps.filter((app) => !app.isFeatured))} />}
+      />
+      <div className="container-page pt-12 pb-20 md:pt-16 md:pb-28">
         <Suspense fallback={<CardGridSkeleton />}>
           <AppsResults locale={locale} searchParams={searchParams} />
         </Suspense>
@@ -44,34 +82,43 @@ async function AppsResults({ locale, searchParams }: { locale: Locale; searchPar
     getCategories("application"),
   ]);
 
-  const filtered = filterItems(apps, filters);
+  // While browsing (no filters) the featured apps get their own spotlight on
+  // page 1 and are left out of the full list on every page, so none shows twice.
+  const browsing = !hasActiveFilters(filters);
+  const featured = browsing ? apps.filter((app) => app.isFeatured).slice(0, 3) : [];
+  const pool = featured.length > 0 ? apps.filter((app) => !featured.includes(app)) : apps;
+  const filtered = filterItems(pool, filters);
   const { items, page, pageCount, total } = paginate(filtered, filters.page ?? 1, PAGE_SIZE);
-  const featured = apps.filter((app) => app.isFeatured);
-  const showFeatured = !hasActiveFilters(filters) && page === 1 && featured.length > 0;
+  const showFeatured = page === 1 && featured.length > 0;
+  const [lead, ...others] = featured;
 
   return (
-    <div className="space-y-12 md:space-y-16">
+    <div className="space-y-20 md:space-y-28">
       {showFeatured && (
-        <section aria-labelledby="apps-featured">
-          <h2 id="apps-featured" className="mb-5 text-lg font-semibold tracking-tight md:text-xl">
-            {t("featuredTitle")}
+        <section aria-labelledby="apps-featured" className="space-y-6 md:space-y-8">
+          <h2 id="apps-featured" className="text-kicker flex items-center gap-4 text-muted-foreground">
+            <span className="text-foreground">{t("spotlight")}</span>
+            <span aria-hidden className="h-px flex-1 bg-border" />
           </h2>
-          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-            {featured.slice(0, 3).map((app, index) => (
-              <li key={app.id}>
-                <AppCard app={app} variant="featured" priority={index === 0} />
-              </li>
-            ))}
-          </ul>
+          <AppCard app={lead} variant="spotlight" split priority />
+          {others.length > 0 && (
+            <ul className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+              {others.map((app) => (
+                <li key={app.id}>
+                  <AppCard app={app} variant="spotlight" />
+                </li>
+              ))}
+            </ul>
+          )}
         </section>
       )}
 
-      <section aria-labelledby="apps-all" className="space-y-5">
-        <div className="flex items-baseline justify-between gap-3">
-          <h2 id="apps-all" className="text-lg font-semibold tracking-tight md:text-xl">
+      <section aria-labelledby="apps-all" className="space-y-8">
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+          <h2 id="apps-all" className="text-section">
             {t("allTitle")}
           </h2>
-          <p className="text-sm text-muted-foreground" role="status">
+          <p className="text-kicker whitespace-nowrap text-muted-foreground" role="status">
             {tc("resultsCount", { count: total })}
           </p>
         </div>
@@ -102,7 +149,7 @@ async function AppsResults({ locale, searchParams }: { locale: Locale; searchPar
         </Suspense>
 
         {items.length > 0 ? (
-          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5 2xl:grid-cols-4">
+          <ul className="grid grid-cols-1 gap-x-8 gap-y-14 pt-4 md:grid-cols-2 lg:grid-cols-3">
             {items.map((app) => (
               <li key={app.id}>
                 <AppCard app={app} />

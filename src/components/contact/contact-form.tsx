@@ -44,7 +44,7 @@ export function ContactForm({ disabled }: { disabled?: boolean }) {
 
   if (status === "sent") {
     return (
-      <div role="status" className="flex flex-col items-center panel rounded-2xl px-6 py-12 text-center">
+      <div role="status" className="flex flex-col items-center rounded-4xl border bg-card px-6 py-14 text-center">
         <CheckCircle2 className="size-10 text-success" aria-hidden />
         <h2 className="mt-4 text-lg font-semibold">{t("successTitle")}</h2>
         <p className="mt-1 max-w-sm text-sm text-muted-foreground">{t("successText")}</p>
@@ -62,7 +62,7 @@ export function ContactForm({ disabled }: { disabled?: boolean }) {
   });
 
   return (
-    <form onSubmit={onSubmit} noValidate className="space-y-5 panel rounded-2xl p-5 md:p-8">
+    <form onSubmit={onSubmit} noValidate className="space-y-5 rounded-4xl border bg-card p-5 shadow-lift md:p-10">
       <fieldset disabled={disabled || isSubmitting} className="space-y-5">
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <div className="space-y-2">
@@ -100,7 +100,7 @@ export function ContactForm({ disabled }: { disabled?: boolean }) {
           </p>
         )}
 
-        <Button type="submit" size="lg" className="w-full md:w-auto">
+        <Button type="submit" variant="glow" size="pill" className="h-12 w-full px-7 md:w-auto">
           {isSubmitting ? <Loader2 className="animate-spin" aria-hidden /> : <Send aria-hidden />}
           {isSubmitting ? t("sending") : t("submit")}
         </Button>

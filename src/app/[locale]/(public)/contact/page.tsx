@@ -21,8 +21,8 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageHeader eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
-      <div className="container-page grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_18rem]">
+      <PageHeader variant="stage" index="05" eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
+      <div className="container-page grid grid-cols-1 gap-10 pt-12 pb-20 md:pt-16 md:pb-28 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14">
         <div className="min-w-0 space-y-4">
           {!isSupabaseConfigured && (
             <p role="note" className="rounded-lg border border-warning/30 bg-warning/10 px-4 py-3 text-sm">
@@ -33,18 +33,18 @@ export default async function ContactPage() {
         </div>
         <aside className="space-y-6">
           {email && (
-            <section aria-labelledby="contact-email-title" className="panel p-5">
-              <h2 id="contact-email-title" className="flex items-center gap-2 text-sm font-semibold">
+            <section aria-labelledby="contact-email-title" className="rounded-3xl border bg-card p-6">
+              <h2 id="contact-email-title" className="text-kicker flex items-center gap-2 text-muted-foreground">
                 <Mail className="size-4" aria-hidden />
                 {t("emailTitle")}
               </h2>
-              <a href={`mailto:${email}`} className="mt-2 block break-all text-sm text-primary hover:underline">
+              <a href={`mailto:${email}`} className="mt-3 block font-display text-xl font-semibold tracking-tight break-all text-foreground hover:text-primary">
                 {email}
               </a>
             </section>
           )}
-          <section aria-labelledby="contact-social-title" className="panel p-5">
-            <h2 id="contact-social-title" className="text-sm font-semibold">
+          <section aria-labelledby="contact-social-title" className="rounded-3xl border bg-card p-6">
+            <h2 id="contact-social-title" className="text-kicker text-muted-foreground">
               {t("socialTitle")}
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">{t("socialText")}</p>

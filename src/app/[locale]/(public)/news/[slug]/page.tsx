@@ -78,21 +78,21 @@ export default async function NewsDetailPage({ params }: PageProps<"/[locale]/ne
       <article className="container-page pt-6 pb-12 md:pt-10">
         <div className="mx-auto max-w-prose">
           <Breadcrumbs items={[{ label: tn("news"), href: "/news" }, { label: item.title }]} />
-          <header className="animate-enter mt-8 md:mt-10">
+          <header className="animate-enter mt-10 md:mt-16">
             <div className="flex flex-wrap items-center gap-2">
               <NewsKindBadge kind={item.kind} />
               {item.category && (
                 <Link
                   href={{ pathname: "/news", query: { category: item.category.slug } }}
-                  className="text-eyebrow inline-flex min-h-9 items-center hover:underline"
+                  className="text-kicker inline-flex min-h-9 items-center hover:text-primary"
                 >
                   {item.category.name[locale]}
                 </Link>
               )}
             </div>
-            <h1 className="text-title mt-3 font-semibold">{item.title}</h1>
-            <p className="mt-5 text-lg text-muted-foreground md:text-xl md:leading-relaxed">{item.excerpt}</p>
-            <div className="mt-8 border-t pt-6">
+            <h1 className="text-title mt-4">{item.title}</h1>
+            <p className="mt-6 text-lg leading-relaxed text-muted-foreground md:text-[1.375rem] md:leading-relaxed">{item.excerpt}</p>
+            <div className="mt-8 border-t-2 border-foreground pt-6">
               <ArticleMeta
                 profile={settings.profile}
                 locale={locale}
@@ -104,8 +104,8 @@ export default async function NewsDetailPage({ params }: PageProps<"/[locale]/ne
           </header>
 
           {external && (
-            <aside aria-labelledby="news-source" className="mt-8 flex gap-3 rounded-xl border border-primary/20 bg-accent/60 p-4 text-sm md:p-5">
-              <Quote className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
+            <aside aria-labelledby="news-source" className="stage dark mt-8 flex gap-4 rounded-3xl p-5 text-sm md:p-6">
+              <Quote className="mt-0.5 size-5 shrink-0 text-brand-cyan" aria-hidden />
               <div className="min-w-0">
               <h2 id="news-source" className="font-semibold">
                 {t(`sourceNotice.${item.kind as "curated" | "analysis"}`)}
@@ -117,7 +117,7 @@ export default async function NewsDetailPage({ params }: PageProps<"/[locale]/ne
                 href={item.sourceUrl!}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex min-h-10 items-center gap-1.5 font-medium text-primary hover:underline"
+                className="mt-3 inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand-cyan hover:underline"
               >
                 {t("readOriginal")}
                 <ExternalLink className="size-4" aria-hidden />
@@ -128,7 +128,8 @@ export default async function NewsDetailPage({ params }: PageProps<"/[locale]/ne
           )}
         </div>
 
-        {item.coverUrl && (
+        {/* Always a cover: the upload, or the story's generated artwork. */}
+        {(
           <ContentCover
             src={item.coverUrl}
             alt=""
@@ -137,7 +138,7 @@ export default async function NewsDetailPage({ params }: PageProps<"/[locale]/ne
             categorySlug={item.category?.slug}
             priority
             sizes="(min-width: 1024px) 64rem, 100vw"
-            className="mx-auto mt-10 max-w-5xl rounded-2xl border md:aspect-[2/1]"
+            className="reveal-art mx-auto mt-10 max-w-6xl rounded-3xl md:mt-14 md:aspect-[21/9] md:rounded-4xl"
           />
         )}
 
@@ -153,17 +154,19 @@ export default async function NewsDetailPage({ params }: PageProps<"/[locale]/ne
       </article>
 
       {relatedNews.length > 0 && (
-        <section aria-labelledby="related-news" className="container-page reveal border-t pt-12 pb-4 md:pt-16">
-          <h2 id="related-news" className="text-section mb-6 font-semibold md:mb-8">
-            {t("related")}
-          </h2>
-          <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
-            {relatedNews.map((n) => (
-              <li key={n.id}>
-                <NewsCard item={n} />
-              </li>
-            ))}
-          </ul>
+        <section aria-labelledby="related-news" className="reveal mt-8 border-t bg-card">
+          <div className="container-page section-y">
+            <h2 id="related-news" className="text-section mb-10 md:mb-14">
+              {t("related")}
+            </h2>
+            <ul className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+              {relatedNews.map((n) => (
+                <li key={n.id}>
+                  <NewsCard item={n} />
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
       )}
     </>

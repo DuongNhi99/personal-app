@@ -11,18 +11,25 @@ export function LaunchLink({
   children,
   className,
   size = "default",
+  variant = "default",
+  label,
 }: {
   href: string;
   children: ReactNode;
   className?: string;
-  size?: "sm" | "default" | "lg";
+  size?: "sm" | "default" | "lg" | "pill" | "xl";
+  variant?: "default" | "light" | "glow" | "glass" | "outline";
+  /** Accessible name when the visible text alone is ambiguous (e.g. several "Open" buttons). */
+  label?: string;
 }) {
   const external = isExternalUrl(href);
   return (
     <Button
       size={size}
+      variant={variant}
       className={className}
       nativeButton={false}
+      aria-label={label}
       render={<a href={href} target={external ? "_blank" : undefined} rel={external ? "noopener noreferrer" : undefined} />}
     >
       {children}

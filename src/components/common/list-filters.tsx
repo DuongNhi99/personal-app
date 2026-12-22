@@ -24,8 +24,9 @@ export interface FilterSelectConfig {
 
 /**
  * Search box plus filter selects, all kept in the URL so results can be
- * shared, bookmarked, and survive a language switch. On phones the selects
- * fold into a panel behind a "Filters" button.
+ * shared, bookmarked, and survive a language switch. The search box is always
+ * visible; the selects fold into a panel behind a "Filters" button, which
+ * starts open when a filter is already applied.
  */
 export function ListFilters({ searchPlaceholder, selects }: { searchPlaceholder: string; selects: FilterSelectConfig[] }) {
   const t = useTranslations("common.filters");
@@ -33,12 +34,11 @@ export function ListFilters({ searchPlaceholder, selects }: { searchPlaceholder:
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [isPending, startTransition] = useTransition();
+  const activeCount = selects.filter((select) => searchParams.get(select.name)).length;
   const [query, setQuery] = useState(searchParams.get("q") ?? "");
-  const [panelOpen, setPanelOpen] = useState(false);
+  const [panelOpen, setPanelOpen] = useState(activeCount > 0);
   const panelId = useId();
   const debounce = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const activeCount = selects.filter((select) => searchParams.get(select.name)).length;
 
   const update = (changes: Record<string, string | null>) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -74,7 +74,7 @@ export function ListFilters({ searchPlaceholder, selects }: { searchPlaceholder:
     <div className="space-y-3" aria-busy={isPending}>
       <div className="flex gap-2">
         <div className="relative flex-1">
-          <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden />
+          <Search className="pointer-events-none absolute top-1/2 left-4 size-[1.1rem] -translate-y-1/2 text-muted-foreground" aria-hidden />
           <Input
             type="search"
             inputMode="search"
@@ -83,14 +83,14 @@ export function ListFilters({ searchPlaceholder, selects }: { searchPlaceholder:
             onChange={(event) => onQueryChange(event.target.value)}
             placeholder={searchPlaceholder}
             aria-label={searchPlaceholder}
-            className="pl-9"
+            className="h-12 rounded-full bg-card pl-11 text-base shadow-soft md:text-[0.9375rem]"
           />
         </div>
         {selects.length > 0 && (
           <Button
             type="button"
             variant="outline"
-            className="h-10 pointer-coarse:h-11 md:hidden"
+            className="h-12 rounded-full px-5 pointer-coarse:h-12"
             aria-expanded={panelOpen}
             aria-controls={panelId}
             onClick={() => setPanelOpen((open) => !open)}
@@ -109,10 +109,7 @@ export function ListFilters({ searchPlaceholder, selects }: { searchPlaceholder:
       {selects.length > 0 && (
         <div
           id={panelId}
-          className={cn(
-            "grid gap-3 panel p-3 md:flex md:flex-wrap md:items-end md:border-0 md:bg-transparent md:p-0",
-            panelOpen ? "grid" : "hidden md:flex",
-          )}
+          className={cn("gap-3 rounded-3xl border bg-card p-4 md:flex-wrap md:items-end md:p-5", panelOpen ? "grid md:flex" : "hidden")}
         >
           {selects.map((select) => (
             <label key={select.name} className="grid gap-1.5 text-xs font-medium text-muted-foreground md:min-w-44">
@@ -143,5 +140,5 @@ export function ListFilters({ searchPlaceholder, selects }: { searchPlaceholder:
 }
 
 export function ListFiltersFallback() {
-  return <div className="h-11 rounded-lg border bg-card" aria-hidden />;
+  return <div className="h-12 rounded-full border bg-card" aria-hidden />;
 }
