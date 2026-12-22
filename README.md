@@ -18,7 +18,7 @@ Without Supabase credentials the site runs in **demo mode**:
 - The contact form is disabled, with a notice.
 - `/admin` shows the setup steps below instead of a login form.
 
-The owner name ("Minh Nguyen") and all sample posts are placeholders. Replace them via **Admin → Settings** once Supabase is connected, or edit `src/config/site.ts` for demo mode.
+The profile details (bio, career, skills) and all sample posts are placeholders. Replace them via **Admin → Settings** once Supabase is connected, or edit `src/config/site.ts` for demo mode.
 
 ## Connecting Supabase
 

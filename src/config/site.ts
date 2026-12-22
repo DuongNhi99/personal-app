@@ -15,7 +15,7 @@ export const defaultSettings: SiteSettings = {
     faviconUrl: "",
   },
   profile: {
-    fullName: "Minh Nguyen",
+    fullName: "Nhi Duong",
     avatarUrl: "",
     title: {
       vi: "Kỹ sư Frontend & nhà phát triển sản phẩm",

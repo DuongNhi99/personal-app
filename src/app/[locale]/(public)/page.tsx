@@ -8,7 +8,6 @@ import { ArticleCard } from "@/components/blog/article-card";
 import { ArrowLink, SectionHeading } from "@/components/common/page-header";
 import { SocialLinks } from "@/components/common/social-links";
 import { Hero } from "@/components/home/hero";
-import { SkillTape } from "@/components/home/skill-tape";
 import { NewsCard } from "@/components/news/news-card";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Button } from "@/components/ui/button";
@@ -111,8 +110,6 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
           },
         }}
       />
-
-      <SkillTape items={profile.skills} label={t("about.skills")} className="-mt-8 md:-mt-12" />
 
       {/* Apps: a colour-block spotlight beside smaller supporting apps. */}
       {leadApp && (

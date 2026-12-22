@@ -78,8 +78,8 @@ export function LanguageMenu() {
         <span className="uppercase">{locale}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-44">
-        <DropdownMenuLabel>{t("label")}</DropdownMenuLabel>
         <DropdownMenuRadioGroup value={locale} onValueChange={(value) => switchTo(value as Locale)}>
+          <DropdownMenuLabel>{t("label")}</DropdownMenuLabel>
           {locales.map((l) => (
             <DropdownMenuRadioItem key={l} value={l} lang={l}>
               <span aria-hidden>{localeLabels[l].flag}</span>
